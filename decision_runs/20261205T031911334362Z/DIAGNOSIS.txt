@@ -1,0 +1,34 @@
+SKU ECONOMIC DIAGNOSIS — ONE-SEED REPLAY
+Synthetic data; no realised business impact.
+Positive loss deltas are worse. Negative deltas are improvements.
+
+Budget 70%: capped minus ABC
+  Change in lost_units: -46,386.00
+  Change in lost_margin_proxy_usd: 252,782.80
+  Change in holding_proxy_usd: -37,607.91
+  Change in order_cost_usd: 21,200.00
+  Change in loss_proxy_usd: 236,374.89
+  Largest adverse SKU loss contributions:
+    SKU 63834: USD388,933.38; lost-unit change 2,562
+    SKU 71437: USD306,776.74; lost-unit change 2,502
+    SKU 73627: USD210,438.27; lost-unit change 1,556
+    SKU 63237: USD196,012.67; lost-unit change 1,501
+    SKU 61945: USD175,433.28; lost-unit change 1,417
+
+Budget 100%: capped minus ABC
+  Change in lost_units: -30,569.00
+  Change in lost_margin_proxy_usd: -242,328.54
+  Change in holding_proxy_usd: -25,508.95
+  Change in order_cost_usd: 12,325.00
+  Change in loss_proxy_usd: -255,512.49
+  Largest adverse SKU loss contributions:
+    SKU 71437: USD112,440.17; lost-unit change 929
+    SKU 63348: USD103,378.06; lost-unit change 854
+    SKU 71237: USD90,574.56; lost-unit change 748
+    SKU 6945: USD54,186.82; lost-unit change 380
+    SKU 7147: USD41,973.12; lost-unit change 454
+
+Interpretation: SKU-level attribution reconciles the aggregate trade-off.
+It does not establish why the policy chose poorly or predict future impact.
+Inspect weekly stock, demand, lead estimates and basket decisions for these SKUs.
+Only two budgets, normal leads and seed 11 were replayed in this diagnostic run.

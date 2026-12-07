@@ -1,0 +1,102 @@
+SUPPLY CHAIN DECISION LAB — LOOKER STUDIO BUILD SPECIFICATION
+Prepared 4 December 2026. Native dashboard creation is pending Google sign-in.
+This specification and CSV exports are not themselves a published Looker report.
+
+DATA SOURCES
+weekly_policy_metrics.csv: one row per scenario, policy and week, with daily
+flows summed within each seed and then averaged over three seeds. 1,024 rows.
+There are 8 scenarios, 4 policies, 32 weeks. Financial flows are seed averages,
+not totals across the three simulations. No raw customer or personal data.
+Supplier metrics and data-quality tables are separate historical source audits.
+Do not blend them with simulated facts through supplier or date: the simulation
+output is policy-level, not supplier-level, and the periods differ.
+
+Use the native file-upload connector for these UTF-8 CSV files, or import them
+into separate Google Sheets tabs and use the Google Sheets connector. A refresh
+must replace the exported dataset, not append a second identical 1,024-row batch.
+File-upload refresh is manual; do not claim a live operational data feed.
+
+FIELD TYPES AND AGGREGATIONS
+week_start: Date (YYYY-MM-DD), not text; default range 2017-07-03 to 2018-02-05.
+policy, scenario, evidence_type: Text dimensions.
+delay_days, line_fee_usd, budget_multiplier: scenario attributes, not additive KPIs.
+Money fields: numeric currency USD. Unit fields: Number. Rates: Percent.
+simulation_seeds: fixed metadata 3, use MAX, never SUM.
+average_inventory_usd and abc_average_inventory_usd: AVG, not SUM.
+All weekly flow measures: SUM within a selected scenario and policy.
+order_lines contains seed-averaged counts and can be fractional.
+Across alternative policies/scenarios, totals are counterfactual alternatives,
+not parts of one business. Require one scenario selection for the comparison
+page, and one scenario AND one policy for headline scorecards.
+
+CALCULATED FIELDS (LOOKER STUDIO)
+Fill rate = SUM(served_units) / SUM(demand_units)
+ABC fill rate = SUM(abc_served_units) / SUM(abc_demand_units)
+Fill gain pp = 100 * (SUM(served_units) / SUM(demand_units)
+                     - SUM(abc_served_units) / SUM(abc_demand_units))
+Outlay change vs ABC = SUM(purchasing_outlay_usd) / SUM(abc_purchasing_outlay_usd) - 1
+Loss proxy change vs ABC = SUM(loss_proxy_usd) / SUM(abc_loss_proxy_usd) - 1
+Unmet share = SUM(unmet_units) / SUM(demand_units)
+Use ratios of sums, not averages of weekly fill rates. For the complete period,
+all seeds share the same demand, so this reconciles to the mean run fill rate.
+No unsupported DAX or Power BI formulas should be pasted into Looker Studio.
+
+DESIGN
+Canvas 1280px wide, light grey #F3F6F6; white panels; navy #122A38 headings;
+teal #007C72 main policy, amber #AB611C ABC, blue #366CC4 risk,
+purple #8556AD spend-capped optimiser. Use legible 12-14px chart labels,
+18-22px section headings, no 3D charts. Currency labels explicitly USD.
+Persistent subtitle: "Lokad synthetic retailer | Simulation study, not realised savings".
+Default scenario: "100% budget / +0d delay / $25 line fee".
+Default policy: "ABC-spend-capped optimiser".
+
+PAGE 1 — OPERATIONAL OVERVIEW
+Purpose: explain service, capital and cost for one purchasing policy.
+Controls: single-select Scenario; single-select Policy; scored-week date range.
+Top scorecards: Fill rate, Purchasing outlay USD, Average inventory USD,
+Loss proxy USD. Secondary scorecards: Fill gain pp vs ABC, Outlay change vs ABC.
+Time series 1: week_start, Fill rate with ABC fill rate reference.
+Time series 2: week_start, AVG(average_inventory_usd).
+Stacked columns: week_start, SUM(served_units), SUM(unmet_units).
+Table: week_start, purchasing outlay, order cost, average inventory, fill rate.
+Use dynamic filter labels and show the selected date range.
+
+PAGE 2 — POLICY TRADE-OFFS
+Purpose: compare four alternatives under exactly the same conditions.
+Controls: single-select Scenario; scored-week date range. No policy control.
+Grouped bars: Policy vs Fill rate; fixed 0-100% scale.
+Scatter: Policy dimension; x=SUM(purchasing_outlay_usd), y=Fill rate;
+optional point size=AVG(average_inventory_usd). Add colour legend.
+Comparison table: policy, fill rate, fill gain pp, purchasing outlay, outlay
+change vs ABC, average inventory, loss proxy, order lines.
+Do not show a grand total across alternatives.
+Note: "Spend-capped optimiser cannot exceed ABC's actual weekly outlay.
+It may spend less; the comparison does not require identical inventory or mix."
+
+PAGE 3 — SUPPLIERS AND MODEL QUALITY
+Source: supplier_metrics.csv (historical synthetic source receipts, not simulated).
+Horizontal grouped bars: Supplier, mean_lead_days, p90_lead_days.
+Supplier table: receipt_lines, mean_lead_days, p90_lead_days,
+share_over_catalogue_lead (Percent). Do not call this contractual on-time delivery.
+Source: forecast_calibration.csv, filter split=test.
+Grouped bars: method, coverage_90 and upper_95_coverage; clearly label targets
+90% and 95%. Preserve the finding that blocks under-cover the central interval.
+Source: data_quality.csv. Table: check, value, treatment.
+Note on portfolio scope: not semiconductor production planning; no measured
+capacity, yields or material dependencies are inferred from retailer data.
+
+VERIFICATION BEFORE DELIVERY
+1. Compare default full-period scorecards against dashboard_control_totals.csv.
+2. Change scenario to 70%/+7 days/$25. Confirm tables and graphs all update.
+3. Change policy and date range. Confirm ratio-of-sums fill and AVG inventory.
+4. Ensure alternative-policy charts have no misleading summed grand total.
+5. Check currency, date recognition and percentage scaling (0.749 -> 74.9%).
+6. Inspect desktop and narrow-layout readability and export one PDF preview.
+7. Keep the draft private unless the user authorises publication/sharing.
+
+RECRUITER WALKTHROUGH
+Start with the decision: allocate purchasing cash while protecting service.
+Show the spending-controlled baseline comparison, then a disruption scenario.
+Explain the stock/service trade-off and why a late receipt cannot fix lost sales.
+End with calibration limitations and the real-user pilot required for actual impact.
+Claim Looker Studio dashboard skills only once the native report is built and tested.

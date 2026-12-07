@@ -1,0 +1,9 @@
+data/*.tsv
+__pycache__/
+*.pyc
+results_v3/checkpoints/
+*.inspect.ndjson
+.env
+backtest_2016/checkpoints/
+results_v3_seasonal/checkpoints/
+backtest_2016_seasonal/checkpoints/

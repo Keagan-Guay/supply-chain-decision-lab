@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "protocol": {
+    "name": "Cancellation recovery coverage",
+    "selection": "Cancel largest cash-outlay line known at each decision date; never select using future outcomes",
+    "dates": [
+      "2017-07-03",
+      "2017-09-04",
+      "2017-11-06"
+    ],
+    "budget_multipliers": [
+      0.7,
+      1.0
+    ],
+    "seed": 11,
+    "delay_days": 0,
+    "line_fee_usd": 25,
+    "note": "Protocol fixed before this batch, but the historical dataset was already explored. This is coverage testing, not a fresh holdout or proof of generalisation."
+  },
+  "source_run": "20261205T031911334362Z",
+  "business_impact_measured": false,
+  "code_sha256": {
+    "stress_review.py": "994f6007aa25e7d4ac918d03dea9c733d17127ae0ea73b9d0363215364c292b5",
+    "adaptive_review.py": "27b4317235ea4f88b80fe94ce622ea85c3c9c8305b33e5bc4513405a773c10ec",
+    "replay_review.py": "931206200c531846ab3bbee1926722d76deb6748ebe58474ba305d0d3e3510ab",
+    "core.py": "027b9ad8d64a546d4a2439c3a4036fe220c1f1495b6915cf95cf400cea401b71",
+    "run_project.py": "2b0b743d9180e6c1613598cd19e8527f4d7e7e615c2b648ef8d6bda624e32828",
+    "timed_planning.py": "a01f5912036ea7b7f1888ef26728b710a9b98ac057d55d941d6a5bed86ec12f5",
+    "config.json": "73b27ff92677ab1c94f2474548001861bf29b6352a2569989619742593e8ace5",
+    "stress_protocol.json": "9c51feacba1e9cca79b5c4b1eddc568a18586117ffdbe0dc1f7db4a302922e4e"
+  },
+  "input_sha256": {
+    "sku_decisions.csv": "019e0719415f1e2bde9aaedf8d1f14aac0b25437ecf58eebc45928ba95018ade",
+    "run_metrics.csv": "7ad965ad67f0aa86516a6e167ac18f254ece11ee59a0bd35d6103c91e72f31a8",
+    "Lokad_BOM.tsv": "f54c557755a383c0bab43170cf6f4660ddee55b828cfbbdff1eb4fd8ba929f25",
+    "Lokad_Items.tsv": "0a76e6b7a56892da9ee9bd3afe210c467608c63bad130cfcd4de33b729a5f21e",
+    "Lokad_Orders.tsv": "f052d3cb6a5058e060dfa86fd61fa86cb477b9a9bee08e23f0443de716322565",
+    "Lokad_PurchaseOrders.tsv": "79e479aef3edd16e86eac5a078b7e9dcfadb8d25fc11318d37cc72b7b3678393",
+    "Lokad_Suppliers.tsv": "769d16e4634eb40c30b101f07c08b7f35eaabaea9a6deb268f6b8cd0da70fbe6"
+  },
+  "cases": 6,
+  "output_sha256": {
+    "assortment.csv": "b5ed91a2860cae3f15642a4a4021c08b1d24230f76c960a30dda276d6cedbf70",
+    "branch_metrics.csv": "1eeabc25e0c207699328378b601a79fba6f3017071bfa97b08abf319eb00cfa3",
+    "case_results.csv": "3a6e7566c9c56433acddafa93f301abfb61eba19e83975fd90b1629bdfe48e58",
+    "daily_demand.csv": "88b6d7da0e17c032f52dae536ab066f8f7b160d5b0c079735cf0c8b00eb53d5b",
+    "data_audit.csv": "3e98b63fea696a68b6984b12b4a3f52d7e1601388e302ffc21917e38468fa1da",
+    "forecast_benchmarks.csv": "e54fa134505dbbad92e07273c551384fc2f0bf53c88227c971379233b3b86ae6",
+    "solver_audit.csv": "5ed8e8623d9c8c5ac32a3ba6cd65ef0ecca21798242fcac0ed936a5ab454261e"
+  }
+}

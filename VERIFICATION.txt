@@ -1,0 +1,21 @@
+VERIFIED 4 December 2026
+10 unit tests passed (test_core.py): exhaustive small-instance optimiser check,
+zero budget, already-covered demand, greedy MOQ/budget, stock-flow conservation,
+future receipt exclusion, past-only forecasts, BOM expansion, nested-BOM rejection,
+and simulated receipts arriving only after their lead time.
+
+Full-run checks: 54 distinct policy/scenario/seed runs; every weekly purchasing
+budget respected; snapshot orders satisfy integer/MOQ/budget requirements;
+demand = fulfilled + lost in daily traces; negative inbound exception quarantined;
+late-inbound risk cannot be lower than standard risk.
+
+Browser checks: report opened successfully; budget and disruption selectors
+changed numerical outputs; SKU search returned the correct item; purchase-only
+filter returned 41 items; chart contains 9 scenario points; trace image loaded;
+no browser console errors; document width fits viewport. Desktop layout inspected.
+
+Solver limitation: 10 of 720 decisions reached their 2-second time limit.
+Worst accepted relative gap: 13.59%; all accepted solutions passed feasibility
+checks. Global optimality is not claimed for every decision.
+
+Results are simulated on synthetic Lokad data, not achieved business savings.

@@ -1,0 +1,40 @@
+SUPPLY CHAIN DECISION LAB
+Data -> purchasing recommendations -> planner review -> validation ->
+simulated execution -> adaptive replenishment -> measured trade-offs.
+
+SEE IT
+Open index.html for the interactive policy report.
+Read ADAPTIVE_RESULTS.txt for the completed planner-change experiment.
+DECISION_WORKFLOW.txt explains how to inspect or change a purchasing basket.
+
+RUN IT (from this folder, after installing Python)
+  python -m pip install -r requirements.txt
+  python -m unittest test_core test_timed_planning test_decision_pipeline test_review_replay test_release
+
+Raw data is intentionally excluded from the distribution. To retrieve it:
+  python download_data.py
+Then generate a fresh diagnostic run and the hypothetical review experiment:
+  python run_decision_pipeline.py
+  python replay_review.py --demo
+  python adaptive_review.py
+The downloader needs internet access and relies on archived public files.
+The planning run may take several minutes. Failed runs do not advance latest.
+
+USE YOUR OWN REVIEW
+Copy the latest diagnostic run's planner_review_queue.csv, fill in the review
+fields described in DECISION_WORKFLOW.txt, then:
+  python replay_review.py --review your_completed_review.csv
+  python adaptive_review.py
+These commands simulate decisions. They never place purchase orders.
+
+WHAT IS ACTUALLY COMPLETE
+SKU explanations; review checks; fixed and adaptive outcome comparison;
+cash/MOQ constraints; source/run hashes; reconciliation; 41 automated tests (incl. test_release).
+Six specified cancellation cases now test recovery across two budgets and
+three dates. Read PORTFOLIO_READINESS.txt for successes and failures.
+
+BOUNDARIES
+Synthetic retail data, not semiconductor production or actual business impact.
+Adaptive coverage: six hypothetical cancellations and one seed. No claim of
+universal improvement. Uncertainty calibration and fresh holdout evaluation
+remain open work. The native Looker dashboard is a draft you can build yourself.

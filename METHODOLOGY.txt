@@ -1,0 +1,191 @@
+LOKAD INVENTORY & PURCHASING LAB — KEAGAN GUAY
+Version 2 | Created 4 December 2026
+
+OPEN index.html TO EXPLORE THE PROJECT
+This is a local, self-contained report. No account or server is needed to open
+it. Controls select already-computed experiments; they do not run a hidden live
+optimisation. CSV downloads expose the evidence behind each view.
+
+THE BUSINESS QUESTION
+How should a buyer allocate a limited weekly replenishment budget when demand
+and supplier delivery times are uncertain, and minimum orders must be met?
+Trade-offs: unit fill rate, inventory investment, purchasing spend and exposure
+to unfulfilled demand. There is no claim that one policy wins every objective.
+
+SOURCE AND PROVENANCE
+Lokad 1-echelon 2017 describes a fictitious retailer, not observed operations at
+Amazon, TSMC or another real company. All reported performance is simulated.
+https://docs.lokad.com/gallery/dataset-one-echelon-2017/
+The official download links returned BlobNotFound on 4 December 2026. We used
+Internet Archive captures of the original official file URLs. See data/manifest.json
+for exact URLs, capture timestamps and SHA-256 checksums.
+Items, POs, suppliers and BOM: captures from 22 August 2019.
+Orders: 21 May 2023 capture, containing 138,181 lines / 98 SKUs. An older capture
+had only 29,388 lines / 31 SKUs and was rejected as an incomplete alternative.
+All selected sales and PO IDs join to the catalogue, and all currency codes
+are USD. Mixed capture dates remain a version-consistency limitation even with
+those checks: we cannot establish that all exports came from one release.
+Public access does not establish an open-source licence. This is a private
+educational project. Before publicly redistributing raw files, check Lokad's
+reuse terms. The portable ZIP omits raw files and includes a recovery script.
+
+WHAT IS NOW PROVIDED BY THE SOURCE
+Catalogue: product ID, category, supplier, purchase price, selling price,
+default supplier lead time, stock on hand, stock on order.
+Sales: date, quantity, net amount, currency, product ID.
+Purchases: PO date, delivery date, quantity, supplier, net amount, currency.
+Suppliers: minimum order quantity PER PRODUCT from that supplier.
+BOM: four bundles and ten component relationships.
+Source records are synthetic even when described as recorded/supplied fields.
+No lot/case multiplier is supplied. This version uses integer units and the
+supplied MOQ. It does NOT invent a case size or assume MOQ is a case multiple.
+
+DATA AUDIT
+Validate unique catalogue IDs, supplier keys, joins, currencies and dates.
+Exclude zero-quantity sales from event rows; calendar days without sales remain
+zero recorded demand. Negative open-order stock is quarantined in the snapshot
+recommendation list. Missing supplier bundle records require manual review.
+Do not silently erase duplicate-looking sales lines: no unique invoice-line ID
+is available to prove they are duplicates.
+Source has no bundle sales rows. The tested BOM expansion function is available
+for future demand, but no bundle-driven results are claimed for this run.
+The supplier scorecard's 'over catalogue lead time' is NOT contractual lateness:
+no promised delivery dates are supplied. It is a diagnostic comparison only.
+
+FORECASTING: VALIDATE FIRST, THEN FREEZE
+Candidates: trailing daily means over 4, 8 and 13 weeks.
+Each weekly forecast uses only days strictly before that Monday.
+Validation origins: 2 January through 24 April 2017 (17 complete weeks).
+Choose the best method by aggregate validation WAPE and freeze it.
+Evaluation origins: 3 July 2017 through 5 February 2018 (32 weeks).
+Last complete evaluation day: 11 February 2018. The final partial week is excluded.
+Forecast accuracy is evaluated separately from purchasing performance.
+No test-period method selection, random time split, or future demand input.
+No complex ML was added without evidence that a simple baseline was inadequate.
+
+ASSORTMENT AND SEGMENTATION
+Freeze SKUs on 8 May 2017. Require a first sale at least 182 days earlier,
+positive sales in the prior 180 days, and known supplier/MOQ. This yields 71
+established products. New-product introduction is outside this experiment.
+ABC uses preceding 182-day sales quantity times fixed catalogue selling price;
+80% and 95% cumulative-value boundaries. XYZ uses weekly coefficient of variation
+over the same history, thresholds 0.5 and 1.0.
+ABC drives the simple baseline's buying priority. XYZ is descriptive rather
+than a claimed extra optimisation feature. Empirical demand scenarios expose
+variability directly to the risk and optimisation policies.
+
+UNCERTAINTY MODEL
+For each weekly decision, estimate lead times from receipts observed strictly
+before the decision, using the trailing 365 days. Prefer at least five SKU
+receipts; otherwise supplier receipts; otherwise the catalogue default.
+Same-day lead times are rounded up to one day to avoid ambiguous event order.
+Create 24 demand scenarios per SKU over sampled lead time + seven review days.
+Sample historical daily quantities from the last 84 days and scale their mean
+to the frozen forecast method's predicted daily rate.
+This IID bootstrap ignores day-of-week structure, serial dependence and supplier
+correlation. Twenty-four samples give coarse tail probabilities, not calibrated
+service guarantees. The report therefore calls these coverage-risk estimates.
+
+THREE POLICIES
+1. ABC order-up-to: target the 95th percentile of sampled protection-period
+   demand, allocate budget in descending pre-simulation sales-value order.
+2. Risk-priority: use the same targets and constraints; order by estimated
+   shortage probability x unit gross margin / unit purchase cost.
+3. Stochastic optimiser: choose integer quantities and binary order decisions
+   jointly. Minimise average scenario unmet units x gross-margin proxy, plus an
+   incremental holding charge on ordered quantities over the protection period.
+   Use SciPy/HiGHS mixed-integer optimisation; enforce the weekly USD budget,
+   nonnegative whole units, and zero order OR at least each SKU's supplier MOQ.
+   Limit ordered units to the largest sampled need (or MOQ if larger).
+   Solver target relative gap: 0.5%; time limit: two seconds per decision.
+   Feasible time-limited solutions are retained and their gaps/statuses reported.
+This is stochastic programming with empirical samples, not reinforcement learning
+or an agent. Margin is a proxy for shortage opportunity cost; it is not a measured
+customer lifetime value or a penalty for stopping a semiconductor fab.
+
+ROLLING INVENTORY SIMULATION
+Begin on 8 May 2017; warm up for 56 days; score 3 July to 11 February (224 days).
+Initial stock is the same modelled coverage level for every policy. Initial
+pipeline is zero. We do NOT backdate the undated catalogue stock snapshot into
+2017, which would leak an unknown future state into the experiment.
+Daily sequence:
+  receive due replenishments -> Monday purchasing decision -> satisfy demand
+  -> record lost sales and closing inventory.
+Demand = recorded source sales quantities treated as requested units. Missing
+sales do not prove available stock; true censored demand is not recoverable.
+Unfilled units are lost, not backlogged. No overnight negative inventory.
+Each SKU/week uses the same random delivery lead across policies. Leads are
+drawn from empirical receipt histories available before the simulation starts.
+The +7-day disruption adds an unanticipated delay to every simulated new order.
+The policy's forecasts do not know the artificial shock. Historical PO receipts
+continue to update estimates as exogenous information; simulated counterfactual
+orders do not replace the source PO history. This is a scenario experiment,
+not a reconstruction of the original business's actual stock trajectories.
+All three policies use identical forecasts, demand, initial stock, MOQ, cost,
+weekly budgets and lead random draws. Differences come from purchase allocation.
+Budget = 7 x pre-simulation daily demand estimate x catalogue cost, multiplied
+by 0.7 / 1.0 / 1.3. Each week's unused budget expires. Three lead-time random
+seeds per budget/delay combination give 54 policy runs total.
+
+METRICS AND FINANCIAL MEANING
+Fill rate = units supplied immediately / requested units (not order fill rate).
+Average inventory = mean daily closing on-hand units valued at catalogue cost.
+Purchasing spend = orders placed during the evaluation; it is cash commitment,
+not automatically expense or profit loss. Beginning/warmup stock is not counted
+as new evaluation purchasing, but its held value contributes to inventory metrics.
+Holding-cost proxy = 25% annual rate x daily on-hand value / 365.
+Lost-margin proxy = unmet units x max(catalogue sell price - buy price, 0).
+Economic-loss proxy = holding cost + lost-margin proxy. This is not actual profit,
+net cash flow or achieved cost savings. There is no measured deployment.
+Report end-of-period on-hand and pipeline value to expose terminal stock effects.
+Seed ranges describe three simulated lead-time paths; they are NOT confidence
+intervals, and do not establish statistical significance or generalisation.
+Catalogue prices, MOQ and supplier mappings are held fixed across the historical
+experiment because time-versioned master data is absent. This is an explicit
+assumption, not evidence of historical purchase-price stability.
+
+SNAPSHOT PURCHASE PROPOSAL — SEPARATE FROM BACKTEST
+Use source StockOnHand and StockOnOrder. Planning date is ASSUMED to be 17 February
+2018, immediately after the final sales date. The catalogue has no snapshot date,
+so timing cannot be verified. Do not execute these orders.
+Inbound due dates are unknown: the standard proposal assumes existing inbound
+is usable within the planning horizon. Check due dates before approving, and
+inspect the late-inbound risk alternative. New purchase receipts after the cutoff
+are excluded from lead-time calibration. Negative open-order rows are quarantined.
+This view can include newer active products excluded from the historical study.
+
+IMPORTANT REMAINING LIMITATIONS
+No supplier production capacity, storage capacity, shipping fees, financing,
+perishability, promotion calendars, service-criticality labels or actual lost
+demand. Supplier limits should not be invented as source facts.
+No economic comparison at matched service level is claimed unless the displayed
+frontier actually supports it. Review inventory and fill rate together.
+Shortage optimisation can favour high-margin products at the expense of unit
+fill rate. That is a business trade-off to inspect, not conceal.
+For TSMC: explain transferable material-planning and supplier-risk skills. Do
+not describe this as fab scheduling, wafer planning or TSMC operational data.
+
+REPRODUCE
+Python 3.11+; create a virtual environment and install requirements.txt.
+  python download_data.py      # only needed when data/ is absent
+  python -m unittest test_core.py
+  python run_project.py
+  python build_report.py
+Open index.html. Raw data is omitted from the ZIP to avoid implying redistribution
+rights; the local project folder has the recovered files for this run.
+config.json controls tested budgets, disruption and seeds. Changing parameters
+and rerunning regenerates the analysis; the report uses the regenerated results.
+
+HOW TO PRESENT IT (5 MINUTES)
+1. State the buyer's constrained purchasing decision.
+2. Show a budget/delay comparison: fill rate, inventory and economic proxy.
+3. Explain one recommended order, its MOQ and supplier lead-time evidence.
+4. Show the negative-stock exception and the unsuccessful policy/scenario if any.
+5. Explain the temporal split, common random numbers and remaining assumptions.
+6. Describe a shadow-mode pilot with a real buyer as the next validation step.
+
+YOUR NEXT OWNERSHIP MILESTONE
+Run it yourself, trace a SKU, change one budget, explain the optimisation, and
+review the tests before putting it on your resume. This implementation was
+AI-assisted. Avoid claiming independent authorship or live impact you have not
+established. Quantified resume bullets must say simulated / synthetic-data study.

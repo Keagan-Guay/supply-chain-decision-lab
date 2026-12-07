@@ -1,0 +1,13 @@
+VERSION 3 SAVED-RESULT AUDIT — 4 DECEMBER 2026
+PASS: 96 unique policy/scenario/seed runs.
+PASS: 3,840 weekly decisions and 21,504 scored daily observations.
+PASS: All total purchasing outlays respect their weekly cash limits.
+PASS: Order-line fees reconcile to line count and are included in purchasing outlay.
+PASS: All 960 capped-optimiser decisions respect matching ABC actual weekly outlay.
+PASS: Nonnegative inventory and demand = served + unmet for every recorded day.
+PASS: Every reported fill, purchasing outlay and loss proxy reconciles to daily traces.
+PASS: Calibration includes 17 validation weeks and 32 evaluation weeks for 71 SKUs.
+Solver retries: 20; retained nonzero statuses: 38.
+Worst retained relative MIP gap: 0.5920%.
+Unit tests are run separately with python -m unittest discover -p "test*.py" -v.
+These checks establish model/result consistency, not business validity or realised savings.

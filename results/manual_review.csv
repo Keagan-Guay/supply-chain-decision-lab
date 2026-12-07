@@ -1,0 +1,6 @@
+sku,Name,Category,SubCategory,Brand,ColorCode,Supplier,BuyPrice,SellPrice,SellCurrency,SupplierLeadTime,StockOnHand,StockOnOrder,MOQ,reason
+113637,Brix Tablet,Hardware,Tablet,Brix,#3D0C02,Digital Age,37.2400017,134.509995,USD,3,0,-1,10.0,Invalid negative StockOnOrder
+CliK1,Clik Kit Mini,Accessories,Kit,Clik,,,25.9200001,35.0,USD,7,0,0,,Bundle / missing supplier or MOQ
+CliK2,Clik Kit,Accessories,Kit,Clik,,,42.2000008,70.0,USD,7,0,0,,Bundle / missing supplier or MOQ
+FosK1,Fosters Kit,Accessories,Kit,Fosters,,,35.9900017,65.0,USD,7,0,0,,Bundle / missing supplier or MOQ
+PenK1,Pentroise Kit,Accessories,Kit,Pentroise,,,124.169998,350.0,USD,3,0,0,,Bundle / missing supplier or MOQ

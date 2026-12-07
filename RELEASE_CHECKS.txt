@@ -1,0 +1,16 @@
+PORTFOLIO RELEASE CHECKS — 5 DECEMBER 2026
+
+PASS: 36 automated tests in the project directory.
+PASS: 11 validation/audit tests with Python assertions disabled (-O).
+PASS: six specified cancellation cases completed; original baseline metrics
+      reconciled and all pre-intervention scored histories matched.
+PASS: all project Python files compile.
+PASS: ZIP archive integrity.
+PASS: extracted archive into a separate workspace folder with no raw dataset.
+PASS: all 36 tests in that extracted copy.
+PASS: 33 output hashes across four saved evidence runs in the extracted copy.
+
+Extraction used the existing installed Python dependencies. This is a path
+portability and artifact-integrity check, not a fresh dependency installation
+or cross-platform certification. The native Looker draft was not rebuilt or
+retested. Nothing was published to GitHub or submitted to an external service.

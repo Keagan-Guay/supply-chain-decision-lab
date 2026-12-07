@@ -1,0 +1,10 @@
+{
+  "name": "Cancellation recovery coverage",
+  "selection": "Cancel largest cash-outlay line known at each decision date; never select using future outcomes",
+  "dates": ["2017-07-03", "2017-09-04", "2017-11-06"],
+  "budget_multipliers": [0.7, 1.0],
+  "seed": 11,
+  "delay_days": 0,
+  "line_fee_usd": 25,
+  "note": "Protocol fixed before this batch, but the historical dataset was already explored. This is coverage testing, not a fresh holdout or proof of generalisation."
+}

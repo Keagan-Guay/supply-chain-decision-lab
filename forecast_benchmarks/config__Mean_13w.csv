@@ -1,0 +1,3 @@
+split,method,wape_pct,bias_pct,weeks
+validation,Mean 13w,79.91093597570773,-5.873964712358765,17
+test,Mean 13w,89.46357284126427,-5.78073821905073,32

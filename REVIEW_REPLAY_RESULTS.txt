@@ -1,0 +1,34 @@
+REVIEWED PURCHASING IMPACT — HYPOTHETICAL DEMONSTRATION
+
+Run: 20261205T034324586294Z
+Source diagnostic run: 20261205T031911334362Z
+Context: 70% budget, normal leads, USD25 line fee, seed 11.
+Policy: ABC-spend-capped optimiser.
+Intervention: cancel the largest cash-outlay line on 3 July 2017.
+All other orders, demand and supplier lead-time draws stay fixed.
+This is an automated demo, not a human approval or recommended policy.
+
+Change versus original purchasing schedule:
+Purchasing outlay:       USD23,202.00 lower
+Demand fill rate:        0.125036 percentage points lower
+Unmet demand:           350 units higher
+Average inventory:      USD321.05 lower
+Economic loss proxy:    USD44,032.74 worse
+Ending stock/pipeline:  unchanged
+
+The original schedule replay matched all seven archived source metrics within
+rtol 1e-10 and atol 1e-6. No optimiser rerun is used in this comparison.
+29 tests passed, covering existing planning logic, review validation,
+baseline replay, cancellation effects, overspending, missing schedules and
+late deliveries that cannot repair already-lost sales.
+
+Portfolio demonstration:
+1. Show the pending recommendation queue and the SKU decision explanation.
+2. Show the clearly labelled hypothetical reviewed basket.
+3. Validate the basket against original prices, MOQ and the budget ceiling.
+4. Replay both schedules under identical demand and lead-time draws.
+5. Explain why a reduction in cash spending is not automatically a benefit.
+
+Limits: synthetic data; one intervention, one seed, one demand history;
+no subsequent adaptive replanning; no real purchase orders or realised impact.
+No improvement to the purchasing policy itself is claimed by this example.

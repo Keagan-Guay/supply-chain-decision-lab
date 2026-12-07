@@ -1,0 +1,38 @@
+CONNECTED DASHBOARD STATUS
+The native Google Sheets source now exists in a Google account:
+<your Google Sheet feed URL>
+
+The Looker Studio report is not yet created. Google sign-in is required before
+the account's native report can be built and connected. No automatic upload
+schedule or continuous operational feed is currently enabled.
+
+REFRESHABLE DESIGN
+Use the Google Sheets connector, rather than the file-upload connector mentioned
+as an alternative in DASHBOARD_BUILD.txt. Keep this spreadsheet ID and its tab
+names stable. Refresh by replacing the existing source rows after a verified
+simulation run, never by appending duplicate copies or creating a new workbook.
+
+1. Run the simulation, verify_v3.py, then export_bi_data.py.
+2. Replace the corresponding Google Sheets data rows through the connected
+   Sheets tools. Preserve headers and formatting; clear obsolete trailing rows.
+3. Write week_start as numeric spreadsheet dates formatted yyyy-mm-dd. The
+   XLSX-to-Sheets conversion did not retain JS Date cells in the initial import;
+   those cells were repaired and verified. The builder now uses date serials.
+4. Populate dataset_refreshed_at_utc (Weekly metrics column AE) and Feed status
+   B3 only after the replacement has succeeded. Dates B4:B5 are the evaluation
+   period, not the current clock. Keep them distinct in the dashboard.
+5. Reconcile the scorecards to dashboard_control_totals.csv and refresh the
+   Looker report. Configure the Google Sheets data freshness to 15 minutes.
+
+Google Sheets data freshness supports 15-minute intervals. This is cache
+freshness, not guaranteed push streaming or a schedule that runs the Python
+model. Report reload and data-source freshness are separate settings.
+Official documentation:
+https://docs.cloud.google.com/data-studio/manage-data-freshness
+
+WHAT LIVE MEANS HERE
+Filters and drill-downs should respond immediately to the connected dataset.
+New verified model outputs become visible after the source is updated and the
+report refreshes. The source historical dates do not become current operations.
+An accelerated replay is a possible future demo, but must explicitly say
+"historical simulation replay" and display its simulated date separately.

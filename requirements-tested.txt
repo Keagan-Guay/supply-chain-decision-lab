@@ -1,0 +1,7 @@
+# Versions installed in the environment used for the portfolio release tests.
+# Python 3.14. They are recorded, not a claim of cross-platform validation.
+numpy==2.5.5
+pandas==3.0.1
+scipy==1.17.0
+matplotlib==3.11.1
+statsmodels==0.14.6

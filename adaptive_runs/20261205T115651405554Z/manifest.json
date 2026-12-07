@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "review_run": "20261205T034324586294Z",
+  "source_run": "20261205T031911334362Z",
+  "mode": "hypothetical demo",
+  "business_impact_measured": false,
+  "comparison": "Paired original/reviewed schedules; replan after review week in both branches",
+  "code_sha256": {
+    "adaptive_review.py": "4dd08af0959ed07fea6f0e8de942a6d3a1b0b086edcee46b08926e2f97db491b",
+    "replay_review.py": "5c04f86ea762daa14d7f0dd0e4fb49a86073587a90120ea1f2aa1507a8ea0a87",
+    "review_orders.py": "8a6257ca4d10d5991f101d565f48b7a04c3004e1beab9d7a2ad33a60c98c2704",
+    "timed_planning.py": "53870387789aaaf4f492b6956d086aea07be8295ac72ad55ea01715e4bc01692",
+    "core.py": "027b9ad8d64a546d4a2439c3a4036fe220c1f1495b6915cf95cf400cea401b71",
+    "run_project.py": "2b0b743d9180e6c1613598cd19e8527f4d7e7e615c2b648ef8d6bda624e32828",
+    "config.json": "73b27ff92677ab1c94f2474548001861bf29b6352a2569989619742593e8ace5"
+  },
+  "input_sha256": {
+    "C:\\Users\\keaga\\Documents\\Codex\\2026-12-01\\https-docs-google-com-spreadsheets-d\\outputs\\lokad-supply-chain\\decision_runs\\20261205T031911334362Z\\sku_decisions.csv": "019e0719415f1e2bde9aaedf8d1f14aac0b25437ecf58eebc45928ba95018ade",
+    "C:\\Users\\keaga\\Documents\\Codex\\2026-12-01\\https-docs-google-com-spreadsheets-d\\outputs\\lokad-supply-chain\\decision_runs\\20261205T031911334362Z\\planner_review_queue.csv": "58249177009844847c623e703e4ae11f64d5dd56d719f64bedc2fc040fd1f553",
+    "C:\\Users\\keaga\\Documents\\Codex\\2026-12-01\\https-docs-google-com-spreadsheets-d\\outputs\\lokad-supply-chain\\review_replays\\20261205T034324586294Z\\validated_review.csv": "26ba55b1f743a583873d65f2136b6e0ee5de27131ce8ba8153d7d9b18b93ed80",
+    "C:\\Users\\keaga\\Documents\\Codex\\2026-12-01\\https-docs-google-com-spreadsheets-d\\outputs\\lokad-supply-chain\\review_replays\\20261205T034324586294Z\\impact_comparison.csv": "731d10fbc31eac2beddc4a8a52e400f7e57131921b848b3d14dae9dce019c1a3",
+    "C:\\Users\\keaga\\Documents\\Codex\\2026-12-01\\https-docs-google-com-spreadsheets-d\\outputs\\lokad-supply-chain\\data\\Lokad_BOM.tsv": "f54c557755a383c0bab43170cf6f4660ddee55b828cfbbdff1eb4fd8ba929f25",
+    "C:\\Users\\keaga\\Documents\\Codex\\2026-12-01\\https-docs-google-com-spreadsheets-d\\outputs\\lokad-supply-chain\\data\\Lokad_Items.tsv": "0a76e6b7a56892da9ee9bd3afe210c467608c63bad130cfcd4de33b729a5f21e",
+    "C:\\Users\\keaga\\Documents\\Codex\\2026-12-01\\https-docs-google-com-spreadsheets-d\\outputs\\lokad-supply-chain\\data\\Lokad_Orders.tsv": "f052d3cb6a5058e060dfa86fd61fa86cb477b9a9bee08e23f0443de716322565",
+    "C:\\Users\\keaga\\Documents\\Codex\\2026-12-01\\https-docs-google-com-spreadsheets-d\\outputs\\lokad-supply-chain\\data\\Lokad_PurchaseOrders.tsv": "79e479aef3edd16e86eac5a078b7e9dcfadb8d25fc11318d37cc72b7b3678393",
+    "C:\\Users\\keaga\\Documents\\Codex\\2026-12-01\\https-docs-google-com-spreadsheets-d\\outputs\\lokad-supply-chain\\data\\Lokad_Suppliers.tsv": "769d16e4634eb40c30b101f07c08b7f35eaabaea9a6deb268f6b8cd0da70fbe6"
+  },
+  "checks": "Fixed results reconciled; pre-intervention history matched; all weekly orders checked for cash/MOQ",
+  "output_sha256": {
+    "adaptive_impact.csv": "2a332abe40f59479ec44ae964971549735a2c20314ee8f49b75bea452c8ab58d",
+    "assortment.csv": "b5ed91a2860cae3f15642a4a4021c08b1d24230f76c960a30dda276d6cedbf70",
+    "daily_demand.csv": "88b6d7da0e17c032f52dae536ab066f8f7b160d5b0c079735cf0c8b00eb53d5b",
+    "daily_outcomes.csv": "c226c14dcdaafa8fd5ca4bd38ab9a7ef09bc5fab0fb518c8b837c5cd3d69935e",
+    "data_audit.csv": "3e98b63fea696a68b6984b12b4a3f52d7e1601388e302ffc21917e38468fa1da",
+    "forecast_benchmarks.csv": "e54fa134505dbbad92e07273c551384fc2f0bf53c88227c971379233b3b86ae6",
+    "order_schedule.csv": "205a530d2c8eb3fe2321bcc717d4a3f61c438431b38fb4a8867369a8ff55368a",
+    "solver_audit.csv": "47e8a72ffc8fe43085e4591984b8e6290f33d716bcc8b2fd6b96836f61c46a20"
+  }
+}

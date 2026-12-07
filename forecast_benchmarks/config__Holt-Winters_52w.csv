@@ -1,0 +1,3 @@
+split,method,wape_pct,bias_pct,weeks
+validation,Holt-Winters 52w,76.33098974257692,-19.62320898737292,17
+test,Holt-Winters 52w,91.95186334049907,1.936938727090352,32

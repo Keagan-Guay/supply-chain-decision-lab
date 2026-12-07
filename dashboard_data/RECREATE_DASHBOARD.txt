@@ -1,0 +1,133 @@
+SUPPLY CHAIN DECISION LAB — BUILD YOUR OWN DASHBOARD
+
+The mockup is the design target. The existing native report is only a draft.
+Use three pages: Decision overview, Policy trade-offs, Evidence and reliability.
+Every page should answer a decision question, not merely display attractive charts.
+Always show: Lokad synthetic retailer | Simulation study, not realised savings.
+
+START HERE
+1. Open the existing report:
+<your Looker Studio report URL>
+2. Its connected sheet is:
+<your Google Sheet feed URL>
+3. Use Weekly metrics as the source for pages 1 and 2. Add Suppliers,
+   Calibration and Data quality as separate sources for page 3.
+4. Use a consistent canvas approximately 1280 x 900; if working in responsive
+   layout, arrange the same hierarchy in rows. Choose a plain light background,
+   dark headings, restrained policy colours and generous spacing.
+5. Insert a text title, subtitle, page navigation and source-update timestamp.
+   The timestamp is dataset_refreshed_at_utc, not the current clock.
+
+DATA SETUP — DO THIS BEFORE CHARTS
+week_start: Date. scenario and policy: Text. Monetary fields: USD.
+average_inventory_usd and abc_average_inventory_usd: Average.
+Weekly demand, served, unmet, spend, fees and loss proxies: Sum.
+Create these calculated fields in the data source:
+  Fill rate = SUM(served_units) / SUM(demand_units)
+  ABC fill rate = SUM(abc_served_units) / SUM(abc_demand_units)
+  Fill gain pp = 100 * (SUM(served_units) / SUM(demand_units)
+                    - SUM(abc_served_units) / SUM(abc_demand_units))
+  Inventory change vs ABC = AVG(average_inventory_usd)
+                           / AVG(abc_average_inventory_usd) - 1
+Format Fill rate and ABC fill rate as Percent. Fill gain pp is a Number,
+with a 'pp' label; do not apply Percent formatting to it.
+
+PAGE 1 — DECISION OVERVIEW
+Question: What service level does the selected policy achieve, and what does it cost?
+Top: single-select scenario dropdown, single-select policy dropdown, date range.
+Default scenario: 100% budget / +0d delay / $25 line fee.
+Default policy: ABC-spend-capped optimiser. Use the full scored period initially.
+Restrict the policy control to page 1 (do not make it report-level).
+If your control cannot prevent clearing/multiple selection, add a fixed chart
+filter for the default scenario/policy until you have tested the control behaviour.
+Row 1: four scorecards: Fill rate, Purchasing outlay USD,
+       Average inventory USD, Loss proxy USD.
+Row 2: a wide time series, dimension week_start, metrics Fill rate and ABC fill rate.
+       Set the rate axis from 0 to 1, displaying 0% to 100%.
+Row 3: time series of AVG(average_inventory_usd), and a stacked column chart
+       of SUM(served_units) plus SUM(unmet_units), both by week_start.
+Footer: 'Spend-capped optimiser obeys ABC actual weekly outlay ceilings.
+         Loss proxy combines assumed lost margin and holding cost; it is not profit.'
+The headline comparison is +11.08 percentage points service with 17.2% less
+average inventory in the default scenario. Cash outlay is about USD724 lower.
+Any fixed commentary must say 'default scenario/full period'; it is not dynamic.
+
+PAGE 2 — POLICY TRADE-OFFS
+Question: Is the improvement due to a better allocation or simply more spending?
+Use scenario and date controls only; keep all four policies visible.
+Left: horizontal bars, dimension policy, metric Fill rate, axis 0 to 100%.
+Right: scatter, dimension policy, x SUM(purchasing_outlay_usd), y Fill rate.
+Bottom: table of policy, fill rate, purchasing outlay, AVG inventory,
+        loss proxy and fill gain pp. Disable the summary/grand-total row.
+Keep the same colour for each policy on every page.
+Label the capped policy clearly; the unconstrained optimiser spends more.
+Test the 70% budget / +7d delay / $25 line fee scenario as well as the default.
+Do not imply the eight scenarios form a full factorial experiment: order fee
+sensitivity at USD0 and USD100 was run only at 100% budget and normal leads.
+
+PAGE 3 — EVIDENCE AND RELIABILITY
+Question: When should a planner distrust the recommendations?
+Top left: Suppliers source; horizontal grouped bars of mean_lead_days and
+p90_lead_days by supplier. The P90 is a historical percentile, not a promise.
+Top right: Calibration source; fixed filter split = test. Table of method,
+coverage_90, upper_95_coverage. Add target labels 90% and 95% respectively.
+Bottom: Data quality table with check, value and treatment.
+Keep date/scenario controls from pages 1/2 off these unrelated sources.
+Explicitly show the 84.5% central-interval coverage of weekly blocks against
+a 90% target. The complex uncertainty method is not proven better calibrated.
+Optional robustness table: upload robustness_metrics.csv as a new sheet tab,
+connect it as a separate source and filter policy/scenario consistently.
+Show fill_gain_mean_pp, min/max and wins out of three seeds. Label the range
+'Observed across 3 lead-time seeds, not a confidence interval'. This file is
+local until you upload it; it is not yet in the connected Google Sheet.
+
+HOW TO CREATE EACH CHART
+Choose Add a chart, click its position, then use Setup to select the source,
+dimension and metrics. Use Style for labels, axes and formatting. Add a control
+for each page's permitted filter field. Duplicate a styled chart to maintain
+consistency, then change its field bindings. Exact menu labels can change.
+
+ACCEPTANCE CHECKLIST
+- Full-period default capped scorecards: 74.8965%; USD8,929,476.60 outlay;
+  USD829,085.43 average inventory; USD4,613,465.71 loss proxy.
+- Default ABC: 63.8197%; USD8,930,200.30; USD1,001,171.60; USD4,901,097.51.
+- Verify each chart with dashboard_control_totals.csv and exported weekly rows.
+- Narrow the date range: service must be sum served / sum demand, not mean
+  weekly percentages. Inventory must be an average, never a sum of snapshots.
+- Clear a filter deliberately: no mixed-scenario headline should appear valid.
+- Changing policy on page 1 must not remove alternatives from page 2.
+- There must be no totals across alternative policies or scenarios.
+- Google Sheets connection enables refresh; it does not run Python or create
+  new simulations. Replace feed data after a successful model run, don't append
+  duplicates. This is a refreshable historical simulation dashboard.
+
+90-SECOND PRESENTATION
+1. 'I allocate constrained purchasing cash while protecting customer service.'
+2. Show the default spending-controlled comparison, including absolute USD.
+3. Open trade-offs, explain why 80.2% service alone is not a fair cash comparison.
+4. Change to a supply-delay scenario and explain the service/capital trade-off.
+5. End with weak calibration and the pilot needed before real purchasing use.
+Do not claim realised savings or semiconductor production optimisation.
+
+NEXT CORE PROCESS PRIORITIES
+New paired diagnostic: the capped policy improves service without greater
+total outlay in all 24 matched runs (8 scenarios x 3 lead-time seeds).
+However, at 70% budget its mean loss proxy is WORSE than ABC by USD236,871
+with normal leads and USD268,944 with +7 days delay. At 130% budget/+7 days,
+average stock is USD3,622 higher. Do not claim universal economic or stock
+improvement. Investigate which high-margin shortages drive these differences
+before changing the objective; this diagnostic does not establish causation.
+Default-scenario fill gain ranges 10.92-11.37 pp across the three seeds.
+
+1. Add SKU-level decision logs: inventory position, open orders, predicted
+arrival, shortage exposure, suggested quantity, cost and reason for selection.
+This enables a genuine planner action queue; current policy-level exports
+cannot honestly support one. Do not fabricate sample operational orders.
+2. Recalibrate uncertainty using training/validation data only; assess on a
+fresh temporal holdout. Current reused test results remain exploratory.
+3. Expand matched seeds and stress tests; separate demand-history uncertainty
+from stochastic supplier lead times. Three seeds are not strong inference.
+4. Evaluate terminal stock/pipeline and lost-margin/holding-cost sensitivity
+before using the economic proxy to select a policy.
+5. Seek a small external pilot to measure decisions adopted and realised
+service/cash outcomes. Public synthetic data alone cannot establish real impact.

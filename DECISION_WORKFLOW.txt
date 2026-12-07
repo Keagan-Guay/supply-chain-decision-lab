@@ -1,0 +1,138 @@
+PURCHASING DECISION WORKFLOW — AUDITED DIAGNOSTIC EDITION
+
+Purpose
+Turn the existing inventory simulation into inspectable SKU recommendations,
+a planner review template, and an economic diagnosis. This is a synthetic-data
+portfolio prototype. It does not connect to an ERP, send purchase orders,
+or measure realised company savings.
+
+Run from this project directory
+  python run_decision_pipeline.py
+  python -m unittest test_core test_timed_planning test_decision_pipeline
+
+What the pipeline does
+1. Reads the existing downloaded source data and hashes input/code/config files.
+2. Uses the same historical preparation, frozen cohort and forecast selection
+   as V3. Historical decisions see only their as-of demand/lead-time information.
+3. Replays ABC and the ABC-spend-capped optimiser at 70% and 100% budget,
+   normal supplier leads, USD25 order-line fee and seed 11.
+4. Logs all 71 SKU decisions each week, including zero-quantity decisions.
+5. Reconciles SKU outlay, loss proxy and service with policy-level results.
+6. Saves a complete run in decision_runs/<run_id>. latest.json advances only
+   after successful completion. A failed run keeps its error manifest and does
+   not replace the last successful run.
+
+Outputs
+sku_decisions.csv: decision-time stock, pipeline, forecast, sampled lead-time
+summary, recoverable and unavoidable shortage, MOQ, recommended quantity,
+outlay, modelled recovered units/margin, budget ceiling and selection note.
+sku_outcomes.csv: per-SKU scored-period realised simulation outcomes.
+sku_economic_diagnosis.csv: capped minus ABC outcome deltas. Positive loss
+delta is worse; negative is better. Sort positive deltas to inspect harm.
+planner_review_queue.csv: one historical week (2017-07-03), capped policy,
+70% budget, seed 11. All 71 rows begin Pending. No human approval is invented.
+run_metrics.csv: results from this replay, distinct from published V3 metrics.
+manifest.json: input/code hashes, output hashes/row counts and validation status.
+
+Planner review
+Copy planner_review_queue.csv to reviewed_queue.csv. Edit only:
+  review_status: Approve, Adjust or Reject
+  approved_units: integer; Approve retains recommendation; Reject uses zero
+  review_reason: explain your choice, including no-order choices
+  reviewer: your name
+  reviewed_at_utc: ISO timestamp with timezone
+Keep all SKU rows so rejected orders remain auditable. Original cost, MOQ,
+recommendation and budget remain authoritative even if edited in the copy.
+
+Validate a completed review:
+  python review_orders.py ORIGINAL.csv REVIEWED.csv reviewed_order_plan.csv
+Replace ORIGINAL/REVIEWED with your actual paths. Pending, missing rows,
+duplicate rows, negative/fractional quantities, MOQ violations and excess
+cash spending fail validation. The result is a simulation-only order plan.
+Replay a completed review:
+  python replay_review.py --review reviewed_queue.csv
+This defaults to the latest diagnostic run. Use --run path/to/run_directory
+to replay the exact run from which your queue was created. The tool validates
+the review, replays the original orders and requires all seven baseline metrics
+to match that source run before publishing an impact comparison.
+
+Try the clearly labelled hypothetical example:
+  python replay_review.py --demo
+The demo cancels the largest cash-outlay line in the historical review week.
+It is not a suggested policy, human approval or a choice based on future losses.
+All other quantities remain unchanged. Output lives in review_replays/<run_id>:
+impact_comparison.csv, baseline_daily.csv, reviewed_daily.csv,
+validated_review.csv and a hashed manifest. The demo also writes
+HYPOTHETICAL_demo_review.csv; it never overwrites your Pending review queue.
+
+Interpretation of reviewed impact
+The replay holds demand, lead-time draws and every subsequent order fixed.
+It measures a schedule-change counterfactual, not an adaptively replanned
+policy. Thus it isolates the changed basket without time-limited solver noise,
+but it cannot tell you how a planner would compensate in later weeks.
+Purchasing cash reductions are not profit. Read fill, lost units, loss proxy,
+ending stock and ending pipeline together. All effects remain simulated.
+
+Adaptive follow-through
+  python adaptive_review.py
+This uses the latest successful review replay (or --replay path/to/replay).
+It compares original and reviewed baskets with both fixed and replanned
+future orders. Replanning begins at the next weekly review, using only
+historically available demand, lead pools, current stock and visible pipeline.
+Both branches retain the same weekly cash ceilings and lead-time draws.
+Identical planning states reuse the same solved basket to avoid solver drift.
+Results: adaptive_runs/<run_id>/adaptive_impact.csv, daily_outcomes.csv,
+order_schedule.csv, solver_audit.csv and manifest.json.
+Read review_effect_replanned as the changed-minus-original effect when both
+branches can react. Compare it with review_effect_fixed; do not attribute the
+entire gap between archived and newly solved policies to the review itself.
+This remains one hypothetical event, not proof of general policy improvement.
+
+How to interpret explanations
+Expected recovered units = mean(min(order quantity, recoverable shortage))
+over the planner's sampled demand/lead scenarios. Multiplying by unit margin
+gives a gross recovered-margin proxy before fees/holding costs, not profit.
+Do not add estimates across weeks to claim a realised total saving.
+Selection notes describe the policy mechanism; they do not prove that budget
+alone caused a SKU to be omitted. The optimiser makes a joint basket choice.
+Inbound units include all outstanding simulated orders; arrival estimates
+use historical lead pools, never future realised delivery timestamps.
+Scenario shocks are unknown to the planner. It does not receive actual future
+lead times. The diagnostic edition uses normal leads only.
+
+Economic diagnosis
+Loss proxy = lost units x nonnegative unit margin + holding proxy + line fees.
+It excludes many real business costs. Comparing unit fill rate alone can hide
+losses on high-margin products. Rank SKU contributions, then inspect their
+weekly decisions before changing the objective. One seed's attribution is
+descriptive, not proof of causal mechanism or a robust policy improvement.
+Current evaluation history has already been inspected during development;
+future policy changes require fresh temporal evaluation or nested validation.
+
+What remains before calling this a full operational system
+- Evaluate adaptive recovery across multiple review events, seeds and scenarios.
+- Add fresh temporal evaluation and wider seed/cost sensitivity coverage.
+- Calibrate the uncertainty model using only training/validation data.
+- Add idempotent scheduled refresh and publish only validated dashboard feeds.
+- Pilot with authorised real operational data and an actual planner.
+The existing Google Sheet and native dashboard are not changed by this runner.
+
+FIRST DIAGNOSTIC RUN: 20261205T031911334362Z
+25 tests passed. Four replay runs reconciled; 11,360 SKU decision rows and
+284 SKU/policy/scenario outcome rows were generated. The review queue has
+71 SKU rows, all Pending, and the validator rejects it until reviewed.
+At 70% budget (seed 11), the capped policy lost 46,386 fewer units, but lost
+margin rose USD252,782.80. Lower holding cost (-USD37,607.91) did not offset
+that increase plus USD21,200 higher line fees. Total loss proxy worsened
+USD236,374.89. SKU 63834 is the largest adverse contribution, USD388,933.38,
+partially offset by improvements elsewhere. This identifies what to inspect,
+not a causal explanation of the optimiser's failure.
+
+The four replays differ slightly from archived V3 results: maximum absolute
+differences are 0.001072 percentage points fill, USD1,025.36 outlay and
+USD8,954.14 loss proxy. The optimiser uses time-limited approximate solves;
+exact replay equivalence is not established. The new audit outputs use their
+own reconciled replay metrics, not a mixture with archived aggregate results.
+The first run's budget ceilings were added afterwards from that same run's
+ABC weekly outlay; its manifest records this enrichment. Future runs log the
+ceilings directly. Published V3 results have not been overwritten.

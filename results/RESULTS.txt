@@ -1,0 +1,16 @@
+LOKAD INVENTORY & PURCHASING LAB — VERIFIED STUDY RESULTS
+All outcomes below are counterfactual simulation on fictitious retailer data.
+No measured business savings, employer deployment or achieved real-world service.
+
+138,181 source sales lines; 15,681 PO lines.
+71 frozen SKUs, 224 scored days after 56 warmup days.
+54 runs: 3 policies x 3 budgets x 2 lead-time scenarios x 3 random seeds.
+Forecast selected using validation only: Mean 13w.
+
+BASE SCENARIO: full starting-demand budget, normal lead times, mean of 3 seeds.
+ABC fill: 62.45%; optimiser fill: 82.53%.
+Fill difference: +20.08 percentage points.
+ABC average inventory: USD 1,178,632.21.
+Optimiser average inventory: USD 1,151,387.17 (-2.31%).
+Economic-loss proxy change vs ABC: -21.52%.
+Interpret fill, inventory and proxy together; the proxy is not realised savings.

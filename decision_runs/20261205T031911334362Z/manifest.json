@@ -1,0 +1,63 @@
+{
+  "run_id": "20261205T031911334362Z",
+  "status": "passed",
+  "scope": "Diagnostic replay: budgets 70% and 100%, delay 0, fee USD25, seed 11",
+  "business_impact_measured": false,
+  "files": {
+    "assortment.csv": {
+      "sha256": "b5ed91a2860cae3f15642a4a4021c08b1d24230f76c960a30dda276d6cedbf70",
+      "rows": 71
+    },
+    "daily_demand.csv": {
+      "sha256": "88b6d7da0e17c032f52dae536ab066f8f7b160d5b0c079735cf0c8b00eb53d5b",
+      "rows": 1872
+    },
+    "data_audit.csv": {
+      "sha256": "3e98b63fea696a68b6984b12b4a3f52d7e1601388e302ffc21917e38468fa1da",
+      "rows": 13
+    },
+    "forecast_benchmarks.csv": {
+      "sha256": "e54fa134505dbbad92e07273c551384fc2f0bf53c88227c971379233b3b86ae6",
+      "rows": 6
+    },
+    "planner_review_queue.csv": {
+      "sha256": "58249177009844847c623e703e4ae11f64d5dd56d719f64bedc2fc040fd1f553",
+      "rows": 71
+    },
+    "run_metrics.csv": {
+      "sha256": "7ad965ad67f0aa86516a6e167ac18f254ece11ee59a0bd35d6103c91e72f31a8",
+      "rows": 4
+    },
+    "sku_decisions.csv": {
+      "sha256": "019e0719415f1e2bde9aaedf8d1f14aac0b25437ecf58eebc45928ba95018ade",
+      "rows": 11360
+    },
+    "sku_economic_diagnosis.csv": {
+      "sha256": "3f50e278b9719ac7dd6d49784056ac3e066c88e4fc7ab5f86846d4b9b59652c8",
+      "rows": 142
+    },
+    "sku_outcomes.csv": {
+      "sha256": "0287495bc82975ea8dbf3055f4a7d23bfeb4344c5bf5bc1331572925a4659133",
+      "rows": 284
+    }
+  },
+  "code_sha256": {
+    "run_decision_pipeline.py": "ef71d2612ad021f8a2b4c5d2f4f997ed32c92a596eb8d7f10cf51b81d13bde17",
+    "run_v3.py": "b785626635c69c20fd6420a9ea5cd9dea450b0aa485ca42a0aa019b48c09e013",
+    "timed_planning.py": "53870387789aaaf4f492b6956d086aea07be8295ac72ad55ea01715e4bc01692",
+    "core.py": "027b9ad8d64a546d4a2439c3a4036fe220c1f1495b6915cf95cf400cea401b71",
+    "run_project.py": "2b0b743d9180e6c1613598cd19e8527f4d7e7e615c2b648ef8d6bda624e32828",
+    "config.json": "73b27ff92677ab1c94f2474548001861bf29b6352a2569989619742593e8ace5"
+  },
+  "input_sha256": {
+    "Lokad_BOM.tsv": "f54c557755a383c0bab43170cf6f4660ddee55b828cfbbdff1eb4fd8ba929f25",
+    "Lokad_Items.tsv": "0a76e6b7a56892da9ee9bd3afe210c467608c63bad130cfcd4de33b729a5f21e",
+    "Lokad_Orders.tsv": "f052d3cb6a5058e060dfa86fd61fa86cb477b9a9bee08e23f0443de716322565",
+    "Lokad_PurchaseOrders.tsv": "79e479aef3edd16e86eac5a078b7e9dcfadb8d25fc11318d37cc72b7b3678393",
+    "Lokad_Suppliers.tsv": "769d16e4634eb40c30b101f07c08b7f35eaabaea9a6deb268f6b8cd0da70fbe6",
+    "manifest.json": "f676521aced42405bf283cb5c2d24f5f6b82367eaa9edce5e167993953b227fb"
+  },
+  "reconciliation": "SKU costs, loss proxy, fill rate and weekly purchasing totals reconciled",
+  "postprocessing": "Added weekly cash ceilings from same-run ABC weekly SKU outlay; policies and quantities unchanged.",
+  "postprocessor_sha256": "f8d638eebb668d5a69fa438197c9b09290facebb4482b9bee2b7667f26f00c44"
+}

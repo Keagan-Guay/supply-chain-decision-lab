@@ -1,0 +1,44 @@
+{
+  "version": 3,
+  "created": "2026-12-04",
+  "runs": 96,
+  "simulation_skus": 62,
+  "base_budget_usd": 252423.09576343457,
+  "forecast": "Mean 13w",
+  "config": {
+    "validation_start": "2016-01-04",
+    "validation_end": "2016-05-02",
+    "simulation_start": "2016-05-09",
+    "evaluation_start": "2016-07-04",
+    "evaluation_end": "2017-02-12",
+    "budget_multipliers": [
+      0.7,
+      1.0,
+      1.3
+    ],
+    "supplier_delay_days": [
+      0,
+      7
+    ],
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "bootstrap_samples": 24,
+    "annual_holding_rate": 0.25,
+    "supplier_lookback_days": 365,
+    "notes": "BACKTEST: same frozen policies and 13-week forecast (chosen in the main study, not re-selected), shifted one year earlier (364 days). No retuning.",
+    "calibration_validation_end": "2016-04-25",
+    "calibration_test_end": "2017-02-06",
+    "forced_forecast": "Mean 13w",
+    "output_dir": "backtest_2016",
+    "base_budget": 252423.09576343457
+  },
+  "code_hash": "db113faf405c",
+  "runtime_seconds": 521.4326598644257,
+  "source": "Lokad synthetic retailer",
+  "business_impact_measured": false,
+  "default_line_fee_usd": 25,
+  "solver_decisions": 1920
+}

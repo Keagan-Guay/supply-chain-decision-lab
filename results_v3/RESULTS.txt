@@ -1,0 +1,23 @@
+SUPPLY CHAIN DECISION LAB — VERSION 3
+Synthetic-data portfolio study; no measured company savings or live deployment.
+
+Completed 96 simulations, 71 SKUs, 32 evaluation weeks, three lead-time seeds.
+Base scenario: normal lead times, 100% weekly budget, assumed USD25 order-line cost.
+ABC: 63.82% fill; USD8,930,200 total purchasing outlay.
+Optimiser: 80.23% fill; USD9,783,924 total purchasing outlay.
+ABC-spend-capped optimiser: 74.90% fill; USD8,929,477 outlay.
+Spend-capped fill difference: +11.08 percentage points.
+Maximum retained solver gap: 0.59%.
+
+Resume wording (use after you can explain and reproduce the project):
+Built and evaluated a Python inventory-planning prototype on Lokad synthetic data,
+modelling uncertain demand, supplier lead times, dated inbound receipts, MOQ,
+weekly cash limits and order-line costs across 96 policy/scenario/seed runs.
+Compared a mixed-integer purchasing optimiser against ABC and risk-priority
+policies, including a benchmark capped at ABC's actual weekly purchasing outlay;
+documented prediction-interval coverage, solver gaps and model limitations.
+
+Optional measured result, always retaining "in simulation":
+Under the base scenario, the spend-capped optimiser achieved 74.9%
+unit fill versus 63.8% for ABC in simulation, without exceeding
+ABC's weekly purchasing outlay. This is a single defined scenario, not a universal gain.

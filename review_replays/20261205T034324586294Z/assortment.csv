@@ -1,0 +1,72 @@
+sku,Name,Category,SubCategory,Brand,ColorCode,Supplier,BuyPrice,SellPrice,SellCurrency,SupplierLeadTime,StockOnHand,StockOnOrder,MOQ,ABC,XYZ,training_sales_value_usd
+10245,Microgas Charger,Accessories,Charger,Microgas,#301934,Computer & Co,10.0299997,16.2299995,USD,7,77,42,1.0,C,Y,23160.2092865
+103237,Pentroise Charger,Accessories,Charger,Pentroise,#3D0C02,Computer & Co,10.8699999,17.1200008,USD,7,247,281,1.0,C,Y,34394.0816072
+103723,Click Charger,Accessories,Charger,Click,#1B1B1B,Computer & Co,10.9200001,16.9099998,USD,7,53,16,1.0,C,Y,21289.689748200002
+123242,Pentroise Desktop,Hardware,Desktop,Pentroise,#1B1811,Digital Age,69.2300034,196.070007,USD,3,9,0,10.0,C,Z,56076.022002
+123723,Click Desktop,Hardware,Desktop,Click,#1B1B1B,Digital Age,70.1999969,204.75,USD,3,24,0,10.0,B,Z,369983.25
+124437,Hyperguru Desktop,Hardware,Desktop,Hyperguru,#3D0C02,Digital Age,65.0400009,210.0,USD,3,8,0,10.0,B,Z,140280.0
+131645,Lumwitz Headset,Accessories,Headset,Lumwitz,#301934,Office Supplies,7.53000021,13.3500004,USD,7,0,77,1.0,C,Y,14952.000448
+132127,Tiran Headset,Accessories,Headset,Tiran,#001440,Office Supplies,7.25,12.7399998,USD,7,72,102,1.0,C,Y,15045.9397638
+132218,Buzcos Headset,Accessories,Headset,Buzcos,#00563F,Office Supplies,7.0,14.1199999,USD,7,109,125,1.0,C,Y,35130.5597512
+13264,Crodentia Headset,Accessories,Headset,Crodentia,#004225,Office Supplies,7.13999987,12.7200003,USD,7,283,422,1.0,C,Z,51210.7212078
+133437,Minost Headset,Accessories,Headset,Minost,#3D0C02,Office Supplies,7.03999996,13.2200003,USD,7,0,81,1.0,C,Y,28555.200648000002
+134142,Touche Headset,Accessories,Headset,Touche,#1B1811,Office Supplies,7.46000004,14.3699999,USD,7,0,77,1.0,C,Y,34459.2597602
+13623,Thompsons Headset,Accessories,Headset,Thompsons,#1B1B1B,Office Supplies,7.71000004,14.1300001,USD,7,97,146,1.0,C,Y,38334.6902713
+181017,Delany Cover,Accessories,Cover,Delany,#660000,Computer & Co,5.96000004,9.46000004,USD,7,0,13,1.0,C,Y,5127.3200216800005
+181723,Marinos Cover,Accessories,Cover,Marinos,#1B1B1B,Computer & Co,6.55000019,10.3699999,USD,7,36,29,1.0,C,Z,10152.2299021
+182018,Flash Cover,Accessories,Cover,Flash,#00563F,Computer & Co,6.61999989,9.56999969,USD,7,36,25,1.0,C,Z,27762.569100689998
+182337,Leehe Cover,Accessories,Cover,Leehe,#3D0C02,Computer & Co,6.21000004,10.8699999,USD,7,91,122,1.0,C,Z,29109.8597322
+182934,Eger Cover,Accessories,Cover,Eger,#3C1421,Computer & Co,6.07999992,10.0299997,USD,7,14,19,1.0,C,Z,11815.3396466
+18345,Fosters Cover,Accessories,Cover,Fosters,#301934,Computer & Co,6.21000004,10.3699999,USD,7,47,19,1.0,C,Z,17971.2098267
+18453,Guilli Cover,Accessories,Cover,Guilli,#1B4D3E,Computer & Co,6.86999989,10.5799999,USD,7,0,66,1.0,C,Y,14811.999860000002
+184627,Delaye Cover,Accessories,Cover,Delaye,#001440,Computer & Co,6.84000015,9.97999954,USD,7,36,67,1.0,C,Z,5449.079748839999
+201237,Cardee Gaming,Software,Gaming,Cardee,#3D0C02,Digital Age,31.2800007,64.2799988,USD,3,79,150,10.0,B,Y,128688.5575976
+20166,Lumwitz Gaming,Software,Gaming,Lumwitz,#514100,Digital Age,27.6900005,67.75,USD,3,7,0,10.0,C,Y,19308.75
+20345,Fosters Gaming,Software,Gaming,Fosters,#301934,Digital Age,28.1299992,66.4199982,USD,3,45,52,10.0,C,Y,73327.6780128
+21245,Microgas Editing,Software,Editing,Microgas,#301934,Office Supplies,26.8299999,61.2900009,USD,7,7,0,1.0,C,Y,37877.2205562
+213242,Pentroise Editing,Software,Editing,Pentroise,#1B1811,Office Supplies,27.2399998,71.6500015,USD,7,21,10,1.0,C,Y,21065.100441000002
+213718,Click Editing,Software,Editing,Click,#00563F,Office Supplies,25.6299992,68.0,USD,7,21,10,1.0,C,Y,45084.0
+214437,Hyperguru Editing,Software,Editing,Hyperguru,#3D0C02,Office Supplies,25.4899998,71.2399979,USD,7,26,23,1.0,C,Y,38255.8788723
+2354,Telefun Office Software,Software,Office Software,Telefun,#004225,Techno First,40.8199997,63.7400017,USD,5,47,43,20.0,C,Y,46466.4612393
+24234,Leifer Office Software,Software,Office Software,Leifer,#3C1421,Techno First,41.0099983,71.8000031,USD,5,7,0,20.0,C,Y,48895.8021111
+3245,Microgas Connector,Accessories,Connector,Microgas,#301934,Digital Age,6.38000011,16.3400002,USD,3,461,751,10.0,B,Z,148644.98181939998
+33023,Mgnito Connector,Accessories,Connector,Mgnito,#1B1B1B,Digital Age,6.88999987,16.3500004,USD,3,383,1007,10.0,B,Z,107599.3526324
+33737,Click Connector,Accessories,Connector,Click,#3D0C02,Digital Age,6.17999983,17.5900002,USD,3,2005,1400,10.0,B,Y,439310.25499499997
+34234,Leifer Connector,Accessories,Connector,Leifer,#3C1421,Digital Age,6.92000008,17.2099991,USD,3,0,978,10.0,B,Z,90610.6452615
+4244,Delliti Adapter,Accessories,Adapter,Delliti,#004225,Computer & Co,8.0,13.7799997,USD,7,55,144,1.0,C,Y,9577.099791499999
+43018,Mgnito Adapter,Accessories,Adapter,Mgnito,#00563F,Computer & Co,8.0,13.7399998,USD,7,52,111,1.0,C,Y,17065.0797516
+4345,Fosters Adapter,Accessories,Adapter,Fosters,#301934,Computer & Co,7.96999979,13.8299999,USD,7,0,69,1.0,C,Y,19832.2198566
+43723,Click Adapter,Accessories,Adapter,Click,#1B1B1B,Computer & Co,7.5,12.6700001,USD,7,0,56,1.0,C,Y,10680.8100843
+44339,Haywoods Adapter,Accessories,Adapter,Haywoods,#4E1609,Computer & Co,8.11999989,13.0799999,USD,7,111,132,1.0,C,Y,16637.7598728
+4527,Morevel Adapter,Accessories,Adapter,Morevel,#001440,Computer & Co,8.11999989,13.6400003,USD,7,27,41,1.0,C,Y,8006.680176100001
+5134,DeW Educational,Software,Educational,DeW,#004225,Digital Age,12.21,71.8700027,USD,3,31,20,10.0,C,Y,28604.2610746
+51411,Pluggi Educational,Software,Educational,Pluggi,#004B49,Digital Age,12.2600002,67.8700027,USD,3,44,20,10.0,C,Z,53277.9521195
+51518,Collette Educational,Software,Educational,Collette,#00563F,Digital Age,10.6400003,69.5,USD,3,7,10,10.0,C,Y,22657.0
+5245,Microgas Educational,Software,Educational,Microgas,#301934,Digital Age,12.1499996,64.3700027,USD,3,91,25,10.0,B,Z,105695.5444334
+53242,Pentroise Educational,Software,Educational,Pentroise,#1B1811,Digital Age,10.6400003,65.6500015,USD,3,21,4,10.0,C,Y,10635.300243
+53723,Click Educational,Software,Educational,Click,#1B1B1B,Digital Age,11.1400003,63.0800018,USD,3,58,60,10.0,C,Z,66044.7618846
+54234,Leifer Educational,Software,Educational,Leifer,#3C1421,Digital Age,11.3699999,73.6500015,USD,3,37,10,10.0,C,Y,26882.2505475
+54437,Hyperguru Educational,Software,Educational,Hyperguru,#3D0C02,Digital Age,10.75,63.2200012,USD,3,17,10,10.0,C,Y,33380.1606336
+61151,Rendez Keyboard,Hardware,Keyboard,Rendez,#330066,Digital Age,65.4499969,179.050003,USD,3,298,405,10.0,A,Y,1125508.318858
+6134,DeW Keyboard,Hardware,Keyboard,DeW,#004225,Digital Age,56.6500015,175.970001,USD,3,306,1514,10.0,A,Z,1402128.9679679999
+61518,Collette Keyboard,Hardware,Keyboard,Collette,#00563F,Digital Age,61.5900002,169.899994,USD,3,111,204,10.0,A,Y,672973.876234
+61945,Dupo Keyboard,Hardware,Keyboard,Dupo,#301934,Digital Age,66.2200012,192.240005,USD,3,420,1059,10.0,A,Y,1594246.361465
+62827,Litscha Keyboard,Hardware,Keyboard,Litscha,#001440,Digital Age,63.5099983,220.580002,USD,3,105,103,10.0,A,Z,827395.587502
+63237,Pentroise Keyboard,Hardware,Keyboard,Pentroise,#3D0C02,Digital Age,54.9399986,188.139999,USD,3,457,886,10.0,A,Z,2107167.9888
+63348,Swansee Keyboard,Hardware,Keyboard,Swansee,#17182B,Digital Age,56.1800003,176.199997,USD,3,167,208,10.0,A,Z,925402.384244
+63834,Hoerpod Keyboard,Hardware,Keyboard,Hoerpod,#3C1421,Digital Age,52.9599991,206.020004,USD,3,469,1219,10.0,A,Z,1596861.051004
+63942,Ruben Keyboard,Hardware,Keyboard,Ruben,#1B1811,Digital Age,52.2799988,197.910004,USD,3,65,90,10.0,A,Z,513774.37038399995
+6423,Frunelli Keyboard,Hardware,Keyboard,Frunelli,#1B1B1B,Digital Age,52.5400009,160.690002,USD,3,99,175,10.0,A,Y,664774.5382739999
+6945,Troiled Keyboard,Hardware,Keyboard,Troiled,#301934,Digital Age,55.7200012,199.990005,USD,3,208,226,10.0,A,Z,1346732.69367
+71237,Cardee Speaker,Hardware,Speaker,Cardee,#3D0C02,Computer & Co,126.730003,251.630005,USD,7,298,760,1.0,A,Z,861329.507115
+71437,Pluggi Speaker,Hardware,Speaker,Pluggi,#3D0C02,Computer & Co,117.589996,242.740005,USD,7,484,751,1.0,A,Y,1628542.693545
+7147,Langla Speaker,Hardware,Speaker,Langla,#333333,Computer & Co,118.120003,216.800003,USD,7,188,338,1.0,A,Z,746659.210332
+72042,Flash Speaker,Hardware,Speaker,Flash,#1B1811,Techno First,118.489998,214.039993,USD,5,27,4,20.0,B,Z,219819.07281100002
+7244,Delliti Speaker,Hardware,Speaker,Delliti,#004225,Techno First,114.230003,244.300003,USD,5,25,43,20.0,B,Y,252361.90309900002
+73018,Mgnito Speaker,Hardware,Speaker,Mgnito,#00563F,Computer & Co,124.510002,217.149994,USD,7,101,79,1.0,B,Y,464700.98715999996
+73627,Brix Speaker,Hardware,Speaker,Brix,#001440,Computer & Co,105.370003,244.929993,USD,7,241,841,1.0,A,Y,1685118.35184
+73723,Click Speaker,Hardware,Speaker,Click,#1B1B1B,Computer & Co,106.790001,240.320007,USD,7,257,661,1.0,A,Z,626994.8982630001
+73745,Click Speaker,Hardware,Speaker,Click,#301934,Computer & Co,111.389999,199.479996,USD,7,56,32,1.0,B,Z,335924.313264
+74034,Sasvar Speaker,Hardware,Speaker,Sasvar,#3C1421,Computer & Co,98.0599976,204.210007,USD,7,206,442,1.0,A,Z,692884.553751
+7479,Powerpull Speaker,Hardware,Speaker,Powerpull,#006400,Computer & Co,125.339996,256.640015,USD,7,26,34,1.0,B,Y,394199.06304000004
+7749,Lovpa Speaker,Hardware,Speaker,Lovpa,#003366,Techno First,119.480003,237.940002,USD,5,35,60,20.0,B,Y,270775.722276

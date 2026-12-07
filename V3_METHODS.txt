@@ -1,0 +1,178 @@
+SUPPLY CHAIN DECISION LAB — VERSION 3
+Created 4 December 2026. All money values are USD.
+
+PURPOSE AND EVIDENCE STATUS
+This is a purchasing-policy study on Lokad's fictitious one-echelon retailer,
+not a deployed company system. "Impact" means counterfactual performance in
+the defined simulator. No measured real-company savings are claimed.
+See METHODOLOGY.txt for the original source audit and v2 design. This document
+defines v3 where the two differ. The old report remains at index_v2.html.
+
+REPRODUCE
+Use Python with the packages in requirements.txt:
+  python -m pip install -r requirements.txt
+  python download_data.py
+  python -m unittest discover -p "test*.py" -v
+  python run_v3.py
+  python verify_v3.py
+  python build_v3_report.py
+Open index.html. Controls switch saved results; no server or API is required.
+If downloading fails, consult data/manifest.json for archived source URLs.
+Raw files are not bundled in the distributable ZIP because no explicit open
+licence was established. Public availability is not treated as a licence.
+
+Run time depends on solver and hardware. The experiment saves each completed
+run under results_v3/checkpoints. The checkpoint folder key includes run_v3.py,
+timed_planning.py and config. It does NOT hash dependencies, raw data, core.py
+or run_project.py. If those inputs change, use a fresh output/checkpoint folder
+or rename the old checkpoints before rerunning. Never reuse stale results.
+An interrupted completed run can be resumed using the same command. Checkpoint
+JSON is an intermediate cache and excluded from the distributable ZIP.
+
+SOURCE AND COHORT
+Official documentation: https://docs.lokad.com/gallery/dataset-one-echelon-2017/
+Official download links were unavailable, so archived copies of the official
+files were retrieved. The manifest records archive timestamps and checksums.
+The Orders file uses a later archive capture than the other files. This mixed
+vintage is a limitation even though key joins and source fields were audited.
+Data contains inventory fields, sales, purchase orders with actual receipt dates,
+supplier defaults, prices, MOQ and a small BOM. It is synthetic retailer data,
+not semiconductor factory data. Source StockOnOrder has a negative value for one
+SKU; the original snapshot planner quarantines it. Historical simulations do
+not use the undated catalogue stock snapshot.
+
+The fixed cohort contains 71 products with established, recent sales history,
+known suppliers and usable MOQ at simulation start, 8 May 2017. The scored
+period is 3 July 2017 through 11 February 2018 (224 days / 32 weeks) after an
+eight-week warm-up. Every policy begins with the same modelled stock coverage
+and zero pipeline. ABC/XYZ features use pre-simulation history. There is no
+evidence of actual bundle sales; no fabricated BOM-dependent demand is added.
+
+FORECAST AND INFORMATION BOUNDARY
+Three trailing-mean models were compared over 17 validation origins, 2 January
+through 24 April 2017. The 13-week mean was frozen for the evaluation. Its
+held-out WAPE remains approximately 89.5%, an acknowledged weak point.
+At each Monday decision, demand history ends on the previous day. Empirical
+lead-time pools use only purchase orders received strictly before the decision,
+looking back one year. At least five observations are needed for an SKU pool;
+otherwise use a supplier pool, then the catalogue lead-time default.
+Historical PO receipts remain exogenous observations: simulated counterfactual
+orders do not replace those historical information streams.
+
+V3 DEMAND SCENARIOS
+Sample aligned seven-day historical blocks from the last 84 demand days jointly
+across all SKUs, preserving within-week and contemporaneous cross-item patterns.
+Scale each SKU's sampled demand mean to its frozen-model forecast. Each decision
+uses 24 scenarios. Each scenario also draws a lead time from the currently
+available empirical pool; lead time is at least one whole day. Its SKU decision
+horizon ends seven days after the proposed new order's sampled arrival.
+There is no demand seasonality model beyond this short-history block structure.
+
+ESTIMATING OPEN-ORDER ARRIVALS
+The simulator retains an actual future receipt timestamp for execution only.
+Before planning, that field is stripped. Planning receives only SKU, quantity
+and order-placement date. It subtracts the elapsed order age from historical
+lead times, conditions on positive remaining time, and uses the median remaining
+time rounded up. If every observed lead has elapsed, it flags the quantity as
+overdue and assumes arrival in seven days. This is an estimated ETA, not an
+observed supplier promise, and the fallback is a modelling assumption.
+The +7-day disruption is unknown to policies. It delays actual receipts; the
+ETA estimator is not given the disruption or actual future timestamps.
+
+RECOVERABLE VERSUS UNAVOIDABLE SHORTAGES
+Replay each scenario's daily demand against today's stock and dated expected
+receipts, without a new order. Shortages before the proposed new order's arrival
+are unavoidable by that order. Later shortages, up to its seven-day review
+horizon, are recoverable. A receipt after an earlier stockout cannot retroactively
+serve the lost sale. Sales are lost, not backlogged; products do not perish.
+For this stock-flow model, adding q units at one arrival reduces later lost
+units by min(q, baseline later shortage). This identity allows a compact MILP;
+a test compares it to direct daily replay in 100 random cases and four quantities.
+Only shortage accounting is exact conditional on sampled paths/estimated ETAs.
+Planning holding cost remains an approximation, and ETAs are uncertain estimates.
+
+POLICIES AND FINANCIAL CONSTRAINTS
+1. Timing-aware ABC: calculate the 95th percentile recoverable shortage, then
+   fill orders in descending pre-simulation sales-value priority.
+2. Timing-aware risk: use the same target but prioritise shortage probability
+   times contribution margin divided by unit cost plus fee/MOQ.
+3. Timing-aware optimiser: integer units q and binary order indicators b;
+   q=0 or q>=MOQ, with an upper bound sufficient to cover sampled shortage;
+   minimise mean lost contribution margin + q*unit_cost*25%*7/365 + fee*b.
+   A tiny unit-cost tiebreaker is included. Purchases are not treated as consumed
+   costs in this objective: their cash outlay is constrained and inventory remains
+   an asset. This is not a full accounting-profit optimisation.
+4. ABC-spend-capped optimiser: the same optimiser, but each week's total outlay
+   cannot exceed ABC's actual outlay in that exact scenario/seed/week, including
+   warm-up. This is a conservative benchmark ceiling, not exact spending equality
+   and not a standalone policy suitable for deployment without an ABC reference.
+
+All policies obey a weekly, non-carrying cash limit covering purchased units plus
+per-SKU order-line fees. MOQ is a minimum quantity, not a pack-size multiple.
+The base weekly limit is approximately USD318,244, calculated in the original
+pre-evaluation setup. Tested multipliers: 70%, 100%, 130%; receipt delays: 0 or
+7 days; lead-time seeds: 11, 29, 47. The default fee is an ASSUMED USD25 per SKU
+order line, not measured freight. Fees USD0 and USD100 are sensitivity cases at
+100% budget and normal leads only. Eight scenarios x three seeds x four policies
+= 96 runs; 40 weekly decisions/run, of which 32 fall in the scored period.
+
+ACTUAL SIMULATED RECEIPTS AND SCORING
+Actual delivery leads are drawn from pools frozen before simulation start;
+seed/week/SKU draws are matched across policies. Thus uncertainty is simulated,
+not reconstructed from counterfactual future supplier performance. Receipts
+arrive before that day's demand. Nonnegative inventory and stock conservation
+are asserted throughout execution.
+Unit fill = served units / demand units. Average inventory uses daily closing
+stock at fixed catalogue buy price. Purchasing outlay includes goods and line
+fees. Loss proxy = lost contribution margin + daily holding cost + line fees.
+Ending on-hand and pipeline values are provided in runs.csv, because finite
+horizons can shift spending and leave residual inventory. There is no terminal
+liquidation or salvage model. Spend-capping controls cumulative purchase outlay
+but does not equalise inventory, item mix, margin mix or terminal stock.
+No supplier capacity, shared supplier-order fee, transport consolidation,
+warehouse limits, expiry, assembly capacity or fabrication yields are modelled.
+
+SOLVER RELIABILITY
+SciPy/HiGHS mixed-integer solver: target relative gap 0.5%, initial time limit
+two seconds; difficult decisions retry for ten seconds. Retain the better feasible
+solution and report its status and gap. A time-limited feasible result is not
+called optimal. Every order is checked for integrality, MOQ and total cash use.
+Timing-dependent limits can produce small differences on another computer.
+
+CALIBRATION DIAGNOSTIC (NOT A CLAIM OF IMPROVED FORECASTING)
+Compare 200 one-week samples per origin for weekly blocks and independent days.
+Report central 90% interval and upper 95% quantile coverage on validation and test.
+Test results: independent-day central coverage 90.6%, weekly-block coverage 84.5%;
+upper-95 coverage 93.1% and 92.3%, respectively. Weekly blocks under-cover despite
+preserving more structure. No calibration factor was fitted to these test results.
+These aggregate numbers can hide weak performance on individual products/classes.
+The historical test period has now been inspected across project versions, so
+future model selection should use a new untouched period or nested evaluation.
+Do not describe repeated iterative evaluation as a pristine confirmatory holdout.
+
+WHAT WOULD MAKE THIS REAL BUSINESS IMPACT?
+A consenting user would need to adopt recommendations and record purchases,
+receipts, requested demand, stockouts, service and relevant operating costs.
+Compare against an agreed baseline with comparable conditions. Until then,
+portfolio and resume wording must say simulation or synthetic-data study.
+
+
+ADDENDUM (6 DECEMBER 2026) - TIME-SERIES FORECAST CANDIDATES
+core.py now offers, beside the 4/8/13-week means: seasonal naive (same weeks one
+year earlier; falls back to the 13-week mean with under 56 weeks of history),
+Croston-SBA (intermittent demand, alpha 0.1), damped-trend exponential smoothing,
+additive Holt-Winters (period 52 weeks, needs 104 weeks of history, else the
+non-seasonal fit) and SARIMA(1,0,1)(0,1,0)52 (needs 104 weeks). All work on weekly
+totals (up to 156 weeks), forecast four weeks ahead and return a flat daily rate.
+Any SKU with fewer than 8 non-zero weeks, or a failed fit, falls back to the
+13-week mean. Statsmodels is required for ETS/Holt-Winters/SARIMA.
+Selection: forecast_benchmark.py, validation WAPE only (17 origins). Result,
+WAPE % validation/test (bias %): mean 4w 89.4/90.9; mean 8w 82.5/91.3; mean 13w
+79.9/89.5 (-5.9/-5.8); seasonal naive 75.4/86.1 (-34.9/-17.2); Croston 78.1/85.4;
+ETS 77.6/87.8; Holt-Winters 76.3/92.0; SARIMA 77.9/89.6. Seasonal naive wins on
+validation and is also best-or-near-best on test, but its large under-forecast bias
+cuts absolute fill. Full policy comparison with it: results_v3_seasonal/ and
+backtest_2016_seasonal/. Archived moving-average runs: results_v3/, backtest_2016/.
+Conclusion: WAPE is not a sufficient selection metric for a purchasing decision.
+The headline planner remains the 13-week mean; seasonal naive is a sensitivity result.
+The backtest reuses the forecast chosen in the main study; it is not a true holdout.

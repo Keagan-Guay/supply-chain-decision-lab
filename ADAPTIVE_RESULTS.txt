@@ -1,0 +1,36 @@
+CAN REPLANNING RECOVER FROM A CANCELLED PURCHASE?
+
+Completed experiment: 20261205T115651405554Z
+Synthetic retailer; 70% budget; USD25 line fee; normal leads; seed 11.
+Hypothetical cancellation of the largest order line on 3 July 2017.
+
+Changed minus original, with both branches treated consistently:
+                              Future orders fixed     Future orders replanned
+Additional unmet units               350                       252
+Fill-rate change                    -0.1250 pp                -0.0900 pp
+Purchasing outlay change          -USD23,202                -USD22,704
+Economic loss proxy change        +USD44,033                +USD42,487
+
+Replanning reduced the added unmet demand by 98 units (28%). It did not turn
+the cancellation into an economically favourable decision under this proxy.
+These are within-simulation comparisons, not measured company savings.
+
+How it works
+- Orders through the reviewed week are kept exactly as recorded/reviewed.
+- At each subsequent Monday, the model sees current stock, pending orders,
+  demand history and historical supplier lead-time information.
+- It chooses a new basket within the same weekly cash ceilings and MOQs.
+- The original and changed branches share demand and lead-time draws.
+- Identical decision states reuse the same optimisation result.
+- Both fixed outcomes reconcile with the prior replay; history before the
+  intervention is unchanged; 31 automated tests pass.
+
+Evidence: adaptive_runs/20261205T115651405554Z/
+  adaptive_impact.csv   All seven metrics and paired effects
+  order_schedule.csv   Weekly quantities and outlay across all four branches
+  daily_outcomes.csv   Service, inventory and cost trajectories
+  solver_audit.csv     Solver gaps/statuses and cached decisions
+  manifest.json        Provenance, checks and output hashes
+
+Limit: one event and one seed. Time-limited optimisation is approximate.
+The published base policy has not been replaced or declared improved.

@@ -1,0 +1,49 @@
+{
+  "source": "Lokad 1-echelon 2017, fictitious retailer; archived original files",
+  "catalogue_skus": 123,
+  "sales_lines": 137830,
+  "raw_sales_lines": 138181,
+  "purchase_order_lines": 15681,
+  "simulation_skus": 71,
+  "snapshot_plan_skus": 96,
+  "forecast_chosen": "Mean 13w",
+  "base_weekly_budget_usd": 318243.95539263764,
+  "snapshot_asof_assumption": "2018-02-17",
+  "simulation_runs": 54,
+  "warmup_days": 56,
+  "evaluation_days": 224,
+  "runtime_seconds": 280.4,
+  "config": {
+    "validation_start": "2017-01-02",
+    "validation_end": "2017-05-01",
+    "simulation_start": "2017-05-08",
+    "evaluation_start": "2017-07-03",
+    "evaluation_end": "2018-02-11",
+    "budget_multipliers": [
+      0.7,
+      1.0,
+      1.3
+    ],
+    "supplier_delay_days": [
+      0,
+      7
+    ],
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "bootstrap_samples": 24,
+    "annual_holding_rate": 0.25,
+    "supplier_lookback_days": 365,
+    "notes": "Synthetic source; counterfactual lost-sales simulation; weekly purchasing budget expires. Costs are catalogue USD held fixed, not historical price estimates.",
+    "base_budget": 318243.95539263764
+  },
+  "snapshot_solver": {
+    "status": 0,
+    "gap": 0.0015820533060089052,
+    "objective": 156486.41921285883
+  },
+  "source_is_synthetic": true,
+  "real_business_impact_measured": false
+}

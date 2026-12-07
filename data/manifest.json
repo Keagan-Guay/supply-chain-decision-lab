@@ -1,0 +1,37 @@
+[
+  {
+    "file": "Lokad_Items.tsv",
+    "original_source": "http://docs.lokad.com/sample-files/Lokad_Items.tsv",
+    "archive_source": "https://web.archive.org/web/20190822110520id_/http://docs.lokad.com/sample-files/Lokad_Items.tsv",
+    "capture_timestamp": "20190822110520",
+    "sha256": "0a76e6b7a56892da9ee9bd3afe210c467608c63bad130cfcd4de33b729a5f21e"
+  },
+  {
+    "file": "Lokad_Orders.tsv",
+    "original_source": "https://docs.lokad.com/sample-files/Lokad_Orders.tsv",
+    "archive_source": "https://web.archive.org/web/20230521071328id_/https://docs.lokad.com/sample-files/Lokad_Orders.tsv",
+    "capture_timestamp": "20230521071328",
+    "sha256": "f052d3cb6a5058e060dfa86fd61fa86cb477b9a9bee08e23f0443de716322565"
+  },
+  {
+    "file": "Lokad_PurchaseOrders.tsv",
+    "original_source": "http://docs.lokad.com/sample-files/Lokad_PurchaseOrders.tsv",
+    "archive_source": "https://web.archive.org/web/20190822113216id_/http://docs.lokad.com/sample-files/Lokad_PurchaseOrders.tsv",
+    "capture_timestamp": "20190822113216",
+    "sha256": "79e479aef3edd16e86eac5a078b7e9dcfadb8d25fc11318d37cc72b7b3678393"
+  },
+  {
+    "file": "Lokad_Suppliers.tsv",
+    "original_source": "http://docs.lokad.com/sample-files/Lokad_Suppliers.tsv",
+    "archive_source": "https://web.archive.org/web/20190822115351id_/http://docs.lokad.com/sample-files/Lokad_Suppliers.tsv",
+    "capture_timestamp": "20190822115351",
+    "sha256": "769d16e4634eb40c30b101f07c08b7f35eaabaea9a6deb268f6b8cd0da70fbe6"
+  },
+  {
+    "file": "Lokad_BOM.tsv",
+    "original_source": "http://docs.lokad.com/sample-files/Lokad_BOM.tsv",
+    "archive_source": "https://web.archive.org/web/20190822123633id_/http://docs.lokad.com/sample-files/Lokad_BOM.tsv",
+    "capture_timestamp": "20190822123633",
+    "sha256": "f54c557755a383c0bab43170cf6f4660ddee55b828cfbbdff1eb4fd8ba929f25"
+  }
+]

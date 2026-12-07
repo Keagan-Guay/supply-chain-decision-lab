@@ -1,0 +1,5 @@
+Supplier,receipt_lines,mean_lead_days,p90_lead_days,share_over_catalogue_lead,evidence_type
+Computer & Co,6119,7.4953423762052624,10.0,0.4946886746200359,Synthetic source purchase receipts
+Digital Age,6190,3.4836833602584814,4.0,0.4890145395799677,Synthetic source purchase receipts
+Office Supplies,2027,7.519980266403552,10.0,0.5111001480019733,Synthetic source purchase receipts
+Techno First,1290,5.496899224806201,7.0,0.5,Synthetic source purchase receipts

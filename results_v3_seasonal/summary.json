@@ -1,0 +1,42 @@
+{
+  "version": 3,
+  "created": "2026-12-04",
+  "runs": 96,
+  "simulation_skus": 71,
+  "base_budget_usd": 234523.30224098,
+  "forecast": "Seasonal naive 52w",
+  "config": {
+    "validation_start": "2017-01-02",
+    "validation_end": "2017-05-01",
+    "simulation_start": "2017-05-08",
+    "evaluation_start": "2017-07-03",
+    "evaluation_end": "2018-02-11",
+    "budget_multipliers": [
+      0.7,
+      1.0,
+      1.3
+    ],
+    "supplier_delay_days": [
+      0,
+      7
+    ],
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "bootstrap_samples": 24,
+    "annual_holding_rate": 0.25,
+    "supplier_lookback_days": 365,
+    "notes": "Forecast chosen on the validation split from the expanded candidate set (forecast_benchmark.py). Moving-average run is archived in results_v3/.",
+    "forced_forecast": "Seasonal naive 52w",
+    "output_dir": "results_v3_seasonal",
+    "base_budget": 234523.30224098
+  },
+  "code_hash": "f5c04263aed6",
+  "runtime_seconds": 1137.3179841041565,
+  "source": "Lokad synthetic retailer",
+  "business_impact_measured": false,
+  "default_line_fee_usd": 25,
+  "solver_decisions": 1920
+}

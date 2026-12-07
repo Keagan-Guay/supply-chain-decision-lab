@@ -1,0 +1,14 @@
+check,value,treatment
+Items rows,123,Source row count
+Orders rows,138181,Source row count
+PurchaseOrders rows,15681,Source row count
+Suppliers rows,6,Source row count
+BOM rows,10,Source row count
+Zero quantity sales,351,Excluded; zero demand dates retained through calendar reindexing
+Negative open-order snapshots,1,Quarantined from snapshot purchase recommendations
+Missing supplier in catalogue,4,Bundle rows excluded from supplier ordering
+Invalid purchase lead times,0,Excluded from empirical lead-time pools
+Sales SKUs,98,Historical assortment coverage
+Bundle sales lines,0,No bundle demand assumed when absent
+Frozen simulation assortment,62,Known >=182 days before simulation and active in prior 180 days
+Excluded catalogue items,61,"New, inactive, bundle or missing supplier/MOQ; not dropped based on future outcomes"
