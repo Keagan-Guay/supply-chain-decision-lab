@@ -1,0 +1,97 @@
+table _Measures
+	lineageTag: 68243188-5cb2-4395-9b7a-ba496945724b
+
+	measure 'Fill rate' = DIVIDE(SUM(Weekly[served_units]), SUM(Weekly[demand_units]))
+		formatString: 0.0%
+		lineageTag: f56d47b5-b7b0-4922-8dc5-6ce6f184cd80
+
+	measure 'Purchasing outlay' = SUM(Weekly[purchasing_outlay_usd])
+		formatString: \$#,0
+		lineageTag: 64156757-7ec9-4382-83c4-e9cb910ad5cd
+
+	measure 'Average inventory' = DIVIDE(SUM(Weekly[average_inventory_usd]), DISTINCTCOUNT(Weekly[week_start]))
+		formatString: \$#,0
+		lineageTag: 60ea37d7-a75f-43b1-9f08-4961cf3ee32e
+
+	measure 'Loss proxy' = SUM(Weekly[loss_proxy_usd])
+		formatString: \$#,0
+		lineageTag: 86095488-e676-4a79-9aa6-4e26e18fda75
+
+	measure 'Optimiser fill rate' = CALCULATE([Fill rate], REMOVEFILTERS(Weekly[policy]), Weekly[policy]="Capped optimiser")
+		formatString: 0.0%
+		lineageTag: a79ff69e-31d9-485c-ab76-d8caad95fe2a
+
+	measure 'Fill gain vs ABC' = (CALCULATE([Fill rate], REMOVEFILTERS(Weekly[policy]), Weekly[policy]="Capped optimiser") - CALCULATE([Fill rate], REMOVEFILTERS(Weekly[policy]), Weekly[policy]="ABC rule")) * 100
+		formatString: +0.0" pts";-0.0" pts"
+		lineageTag: 504f5ac1-950b-4e97-ae82-658e180cafbf
+
+	measure 'Inventory vs ABC' = DIVIDE(CALCULATE([Average inventory], REMOVEFILTERS(Weekly[policy]), Weekly[policy]="Capped optimiser"), CALCULATE([Average inventory], REMOVEFILTERS(Weekly[policy]), Weekly[policy]="ABC rule")) - 1
+		formatString: +0.0%;-0.0%
+		lineageTag: afc9dc91-371b-4af5-8c99-af171bf8cd6e
+
+	measure 'Outlay vs ABC' = CALCULATE([Purchasing outlay], REMOVEFILTERS(Weekly[policy]), Weekly[policy]="Capped optimiser") - CALCULATE([Purchasing outlay], REMOVEFILTERS(Weekly[policy]), Weekly[policy]="ABC rule")
+		formatString: +\$#,0;-\$#,0
+		lineageTag: 84679256-4dc5-4d5c-adf6-7582df1e234a
+
+	measure 'Served units' = SUM(Weekly[served_units])
+		formatString: #,0
+		lineageTag: 448a3e37-ec1c-4359-b679-33b8e289c421
+
+	measure 'Unmet units' = SUM(Weekly[unmet_units])
+		formatString: #,0
+		lineageTag: d6ea6e80-7279-4cf8-b1bc-e7407092fa17
+
+	measure 'Mean lead days' = AVERAGE(Suppliers[mean_lead_days])
+		formatString: 0.0
+		lineageTag: 1637bfb6-fa96-4db5-ab7b-3fb1095ccdfd
+
+	measure 'P90 lead days' = AVERAGE(Suppliers[p90_lead_days])
+		formatString: 0.0
+		lineageTag: 5b26ecc1-4510-4111-a732-db68aa6880f0
+
+	measure 'Fill gain mean' = AVERAGE(Robustness[fill_gain_mean_pp])
+		formatString: 0.0" pts"
+		lineageTag: 9bff031b-a825-4d7d-9d8f-4785500d8550
+
+	measure 'Lowest seed' = AVERAGE(Robustness[fill_gain_min_pp])
+		formatString: 0.0" pts"
+		lineageTag: ada3d88c-4d38-4f1f-b3ad-8da1120e07a4
+
+	measure 'Highest seed' = AVERAGE(Robustness[fill_gain_max_pp])
+		formatString: 0.0" pts"
+		lineageTag: 41c52062-3dd8-4e27-a79f-4bbb630101fe
+
+	measure 'Inventory change' = AVERAGE(Robustness[inventory_change_mean_usd])
+		formatString: +\$#,0;-\$#,0
+		lineageTag: 47001928-4531-436a-a459-de3a5b23dd38
+
+	measure 'Loss proxy change' = AVERAGE(Robustness[loss_proxy_change_mean_usd])
+		formatString: +\$#,0;-\$#,0
+		lineageTag: 8f333b61-0e8d-4f8e-aba2-ce9667042c5d
+
+	measure 'Coverage of 90% range' = AVERAGE(Calibration[coverage_90])
+		formatString: 0.0%
+		lineageTag: 4fe7ef45-424b-4fc4-91b9-bc722619dd34
+
+	measure 'Coverage of 95% upper' = AVERAGE(Calibration[upper_95_coverage])
+		formatString: 0.0%
+		lineageTag: a5e464b9-4adc-4901-9be6-fac86e023655
+
+	column Key
+		dataType: int64
+		isHidden
+		lineageTag: d7ebff98-e0ac-453e-9b7e-cbb23526b3b8
+		summarizeBy: none
+		sourceColumn: Key
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Bytes = Binary.Decompress(Binary.FromText("806t5DLkAgA=", BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"Key", Int64.Type}}, "en-US")
+				in
+				    Typed
+

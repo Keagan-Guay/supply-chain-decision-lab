@@ -1,0 +1,32 @@
+table Suppliers
+	lineageTag: 39d43213-efd5-4828-9709-364dddcc3a6d
+
+	column Supplier
+		dataType: string
+		lineageTag: ad133474-a46d-4a26-b953-d6b111acf93f
+		summarizeBy: none
+		sourceColumn: Supplier
+
+	column mean_lead_days
+		dataType: double
+		lineageTag: 65084fc4-8ac3-40e4-9fe6-ed73dec76d1c
+		summarizeBy: none
+		sourceColumn: mean_lead_days
+
+	column p90_lead_days
+		dataType: double
+		lineageTag: b3e233be-f3e9-4177-8420-f2d4c95019ac
+		summarizeBy: none
+		sourceColumn: p90_lead_days
+
+	partition Suppliers = m
+		mode: import
+		source =
+				let
+				    Bytes = Binary.Decompress(Binary.FromText("RY25CsMwEAV7f4WqVMKsVit5VQaHtCmc3ghbdgQ+hI8ifx+Bi5QP5s00Z0pTDJucg1/aKfi+7f13l8nBfxX1OqfzCJu4iXqVVUnOaEJdWQSDFkkqKKF4xDEefhL3MUhdEmvLWltAw8SKJGXkNQyxC6K5qntWGeUcA1pLoI3By/QO3WdZxTNu+yFNzll2DpEYclHlFxQ/", BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"Supplier", type text}, {"mean_lead_days", type number}, {"p90_lead_days", type number}}, "en-US")
+				in
+				    Typed
+

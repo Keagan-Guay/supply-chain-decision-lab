@@ -1,0 +1,32 @@
+table Quality
+	lineageTag: 0dad13c9-a39a-4d9d-8980-6fdcca0cad30
+
+	column check
+		dataType: string
+		lineageTag: d6535e0d-e526-4df6-b21b-d35eeaead7bb
+		summarizeBy: none
+		sourceColumn: check
+
+	column value
+		dataType: string
+		lineageTag: b759f906-5a5e-4679-aa98-1140299b6015
+		summarizeBy: none
+		sourceColumn: value
+
+	column treatment
+		dataType: string
+		lineageTag: e2dcf676-dc11-42c5-bbe4-81ccd5e001ae
+		summarizeBy: none
+		sourceColumn: treatment
+
+	partition Quality = m
+		mode: import
+		source =
+				let
+				    Bytes = Binary.Decompress(Binary.FromText("bVLBbtswDL37K4ieVSxOls5DsR0KbFhRJFkR9LKbYjG2MEv0RClp+/WjHMdblx0pvvfI96i6xfqnOuguoYoBdXToY3Ef0TEEOrIq5wu1pRRqzDXUlKS/CQbDGbCoyqq8xHyXutWMb7DLm/9Bt6nvOzuhbi4Rd5vVqDC7bP7AQPAraR9tfAHWHbJaLEv15bnukkFzC68ZYdBpb8DoiDIIo7YeDcQ2UGpaqIXmjQ7Ssd7gs/VNscZGR3tAoB79NWUjwF733FKUVdRj0iFPzTr7QG5qQj+aF7WanMvK0ZLnYmWZRRp4tAzWy+ioO2rkAu/VXfKmG8wx4Lj/qH1mDHvk9e693M2aP8M61GLIOvE/m9yf2Oh6G6yYHEDXGQQ9UcfFNucF24cnVh8r9c1ypBNQM1MY/oPkfMCgGyzG9YaMoRPjedKaYHd6HyMWZnIy+diiB73j/KW+BnqViq1L3ZDFX/rqQ6kePB09fP5UVnM50QvDDvcU8A0hS9fDQSS1PlgKUFazAV5Mdqc0weZfrJZzdbXGoxLOiazO2wrd/XOOd6vN4y14uaAJ1Pcit5NgDcj0fYpJ9qEU5aLIV8Vv", BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"check", type text}, {"value", type text}, {"treatment", type text}}, "en-US")
+				in
+				    Typed
+

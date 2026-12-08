@@ -1,0 +1,32 @@
+table Calibration
+	lineageTag: 7f954e99-351e-4a07-9b8e-741267ae11e8
+
+	column method
+		dataType: string
+		lineageTag: 8f45c8aa-fb5c-4b99-8c91-ad1e80e67718
+		summarizeBy: none
+		sourceColumn: method
+
+	column coverage_90
+		dataType: double
+		lineageTag: 3740a57f-6c18-4020-8467-eddfc379d5d3
+		summarizeBy: none
+		sourceColumn: coverage_90
+
+	column upper_95_coverage
+		dataType: double
+		lineageTag: 0f6fe3b5-97a1-4736-8bdc-ec7e57b3b8cc
+		summarizeBy: none
+		sourceColumn: upper_95_coverage
+
+	partition Calibration = m
+		mode: import
+		source =
+				let
+				    Bytes = Binary.Decompress(Binary.FromText("NYtBDoMwDATveQUPiCrHjk3yhL6gx4gSq5WgJKK0Er+HHLjsalazH93eJdux/HUdXpoi2F+tuqbI6RrNfcla9Yxl6/Kwfy3cIghya3JEATA4ieC8eahO89495zJOzQueoQePyMToHLXLBSi9AIs5AA==", BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"method", type text}, {"coverage_90", type number}, {"upper_95_coverage", type number}}, "en-US")
+				in
+				    Typed
+

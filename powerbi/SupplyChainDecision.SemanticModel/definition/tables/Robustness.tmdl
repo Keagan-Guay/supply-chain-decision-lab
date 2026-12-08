@@ -1,0 +1,50 @@
+table Robustness
+	lineageTag: 4c43a91e-8052-4b7e-88a5-fbdebe273c5a
+
+	column Scenario
+		dataType: string
+		lineageTag: 2b10350c-8cd0-4345-8e36-61fb01e58f30
+		summarizeBy: none
+		sourceColumn: Scenario
+
+	column fill_gain_mean_pp
+		dataType: double
+		lineageTag: a3755b6d-31df-4aed-99e9-f1282fc1a8c8
+		summarizeBy: none
+		sourceColumn: fill_gain_mean_pp
+
+	column fill_gain_min_pp
+		dataType: double
+		lineageTag: e17c030d-fd7a-481a-b399-33c020f5ed35
+		summarizeBy: none
+		sourceColumn: fill_gain_min_pp
+
+	column fill_gain_max_pp
+		dataType: double
+		lineageTag: 29aadc99-05ee-4475-b6f1-9a88bac0fb24
+		summarizeBy: none
+		sourceColumn: fill_gain_max_pp
+
+	column inventory_change_mean_usd
+		dataType: double
+		lineageTag: 94aa5cf3-96c1-49f8-a70a-04317ec73773
+		summarizeBy: none
+		sourceColumn: inventory_change_mean_usd
+
+	column loss_proxy_change_mean_usd
+		dataType: double
+		lineageTag: 2f42674e-d004-433c-8187-a014eeb2bc20
+		summarizeBy: none
+		sourceColumn: loss_proxy_change_mean_usd
+
+	partition Robustness = m
+		mode: import
+		source =
+				let
+				    Bytes = Binary.Decompress(Binary.FromText("dVNZThtBFPznFBZKvjK03r6cIwewHBiIJbARS0Run2qQInCI5mOk6qVeLf39cj3sHvbH5Xp/e7u92e0P27t1d9je379H9qfA7mUC+8Ov9fB0fPi9vfy5O9ysb0efH6+W2+Pj4/b+4fjyz9LZedLXzY/nq5v1adl8o6tl80V8c72u5wvHCGMrKmqV1pyIEDO7ioRFUyycg50J65naSdh1IWbOPBqbwqqEZRGNSh4qmvN41AlxfiDmIZ4UgWu50wjMNLy7XJiIkmtCMqSZ3EOiKFRiucCCkg5Oa1GvigVrbTZ4DmBabGfnuOJUMv0lBklSs5OWc+SESiuLW1XNieyVONWdwFzG2gzinAbAL1UCt7DDhm4uH5iCPV3L/FPud6op57QVGqr8KrqFwpvhNFS4zk2apsGFnQGRb9xUMTiooJkEkFSGYnLMom78KS+gN+IaMNRyZkZZcBCIqUOQYmrEmgak0qcLyFQyxEDrlK0jWkHM+JC8slCjNtLhSATfKfWHoH00wo1AyGXkKUCUudC1iVRELTESDWyCYvwcvkaqTWegNtNxFnoJRuWAWCVsA6n+12fUAyp0piOzPpaLjER+SFfJ0dlybDK0DWqikXK3QFsQ60Al1VASfXW+2URBq3AAznieMn/sNZ6Kor0RgqfiyBEQ4XKDW5CSTCGAhNCr7IBQsOGRaQgPBALLS8NoVl21cdkQwfvQahh+9gc=", BinaryEncoding.Base64), Compression.Deflate),
+				    Csv = Csv.Document(Bytes, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headed = Table.PromoteHeaders(Csv, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headed, {{"Scenario", type text}, {"fill_gain_mean_pp", type number}, {"fill_gain_min_pp", type number}, {"fill_gain_max_pp", type number}, {"inventory_change_mean_usd", type number}, {"loss_proxy_change_mean_usd", type number}}, "en-US")
+				in
+				    Typed
+

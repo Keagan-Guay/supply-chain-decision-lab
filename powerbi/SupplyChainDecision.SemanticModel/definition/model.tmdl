@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Weekly","Suppliers","Calibration","Robustness","Quality","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Weekly
+ref table Suppliers
+ref table Calibration
+ref table Robustness
+ref table Quality
+ref table _Measures
+
+ref cultureInfo en-US
+

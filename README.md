@@ -25,7 +25,7 @@ Purchasing ceilings match ABC's actual weekly outlay. They do not require identi
 
 ## Power BI dashboard
 
-A three-page Power BI report over the saved simulation results (synthetic retailer; simulation study, not realised savings). One scenario picker drives the first two pages. In the report, "Capped optimiser" is the ABC-spend-capped optimiser, "ABC rule" is timing-aware ABC, and "Uncapped optimiser" and "Risk rule" are the timing-aware optimiser and risk policies. These are screenshots; the Power BI project file is not in this repository.
+A three-page Power BI report over the saved simulation results (synthetic retailer; simulation study, not realised savings). One scenario picker drives the first two pages. In the report, "Capped optimiser" is the ABC-spend-capped optimiser, "ABC rule" is timing-aware ABC, and "Uncapped optimiser" and "Risk rule" are the timing-aware optimiser and risk policies. To open it, download the repository, open `powerbi/SupplyChainDecision.pbip` in Power BI Desktop and choose **Refresh now**; the data is stored inside the project, so no connection or account is needed.
 
 ![Decision overview: fill rate, inventory and outlay against the ABC rule](docs/powerbi/overview.jpg)
 

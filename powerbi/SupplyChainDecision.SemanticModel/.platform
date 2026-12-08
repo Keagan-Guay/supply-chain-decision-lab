@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SupplyChainDecision"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "deb8bad7-e5cc-46a7-9cc7-1ea8ecf5d585"
+  }
+}
