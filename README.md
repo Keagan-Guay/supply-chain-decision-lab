@@ -23,9 +23,17 @@ The workflow joins demand forecasting, supplier lead-time uncertainty, MOQ-const
 
 Purchasing ceilings match ABC's actual weekly outlay. They do not require identical spending or stock mix. The economic proxy combines assumed lost margin, holding costs and order-line fees; it is not accounting profit. Full values and caveats are in `V3_METHODS.txt`, `DECISION_WORKFLOW.txt` and `ADAPTIVE_RESULTS.txt`.
 
-## Dashboard preview
+## Power BI dashboard
 
-> **Placeholder:** these are screenshots of the bundled HTML dashboard in `docs/` (precomputed results from the saved evidence). A native Looker Studio report is planned; when it exists these images will be replaced with it. Looker Studio cannot be embedded in a README, so images are used here.
+A three-page Power BI report over the saved simulation results (synthetic retailer; simulation study, not realised savings). One scenario picker drives the first two pages. In the report, "Capped optimiser" is the ABC-spend-capped optimiser, "ABC rule" is timing-aware ABC, and "Uncapped optimiser" and "Risk rule" are the timing-aware optimiser and risk policies. These are screenshots; the Power BI project file is not in this repository.
+
+![Decision overview: fill rate, inventory and outlay against the ABC rule](docs/powerbi/overview.jpg)
+
+![Policy trade-offs: fill rate and spend for all four policies](docs/powerbi/policies.jpg)
+
+![Evidence and limits: lead times, forecast calibration, repeat seeds and data checks](docs/powerbi/evidence.jpg)
+
+## Interactive HTML dashboard
 
 ![Policy overview](docs/img/dashboard_overview.png)
 
@@ -42,7 +50,7 @@ The dashboard is static, so it can be hosted free with GitHub Pages (Settings, P
 3. Inspect the latest `decision_runs/…/planner_review_queue.csv`: it starts Pending, with no invented human approval.
 4. Compare fixed versus adaptive results in `adaptive_runs/…/adaptive_impact.csv`.
 
-The Looker Studio design and reconstruction guide are in `dashboard_data/RECREATE_DASHBOARD.txt`. The native Looker report remains a draft; it is not claimed as completed.
+The page design and the tables behind the dashboard are described in `dashboard_data/RECREATE_DASHBOARD.txt`.
 
 ## Run
 
